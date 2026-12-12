@@ -132,7 +132,7 @@ finetune:
     --download-public-adapter --seeds 1729 2718 31415
     --prompt-variants standard strong --device cuda:0 --allow-model-download
   eval_data: "https://huggingface.co/datasets/divyraj0100/halo-theagents-clean-dev-v1/resolve/4832e4734edb6401d9dc86a8e748c3ea28fa84e7/clean-dev.jsonl" # immutable clean-development file
-  post: "https://x.com/divyraj0100/status/2131717160737366482" # participant-published ft-hf announcement
+  post: "https://x.com/divyraj0100/status/2131763480273559987" # participant-published ft-hf announcement
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
