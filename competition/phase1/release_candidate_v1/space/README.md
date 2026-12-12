@@ -46,6 +46,10 @@ independent human-expert annotation. The evaluation source digest and operation 
 are included in the JSON. `RESEARCH_SUMMARY.md` gives the outcome, limitations and local
 reproduction references.
 
+The results section also includes Base/V1 SVG figures generated from that same summary.
+They add no model outputs; the generalization labels remain resolver-derived and no
+final-holdout result is shown.
+
 ## Live inference
 
 This static Space does not contain weights and does not perform inference. The local
@@ -56,6 +60,8 @@ keys in this frontend. This recorded-only Space is hosted at
 
 ## Local validation
 
-From this directory, run `python verify_recorded_demo.py`. The static frontend has no
-third-party runtime dependencies. The verifier checks the genuine recorded responses and
-their integrity; the public deployment is available at the Space link above.
+From this directory, run `python generate_v1_research_figures.py` and
+`python verify_recorded_demo.py`. The static frontend has no third-party runtime
+dependencies. The verifier checks the genuine recorded responses and their integrity; the
+figure generator uses only the committed metrics summary. The public deployment is
+available at the Space link above.

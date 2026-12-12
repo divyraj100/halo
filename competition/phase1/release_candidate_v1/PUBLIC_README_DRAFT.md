@@ -13,7 +13,7 @@ On the frozen 160-case clean-development set, V1 joint success was 92.083% with 
 
 We screened V4 checkpoints and selected step 64 for matched evaluation. Its generalization point estimate was higher than V1, but the paired family/source-cluster interval included zero and it exceeded the frozen regression tolerance on the clean standard and strong conditions. V1 therefore remains the lead. No final-holdout score is reported.
 
-The public model and separate train/dev datasets are linked from README.md. The Hugging Face Space contains genuine recorded Base/V1 examples and a metrics dashboard; it performs no hosted live inference. See REPRODUCIBILITY.md for the public artifact fetcher and project-owned commands. The official judge's model/seed injection interface is not specified by the current template, so the official eval_command remains unset and final_review is false.
+The public model and separate train/dev datasets are linked from README.md. The Hugging Face Space contains genuine recorded Base/V1 examples and a metrics dashboard; it performs no hosted live inference. See REPRODUCIBILITY.md for the public artifact fetcher and project-owned commands. The final manifest contains executable project-owned `run.command` and `finetune.eval_command` fallbacks and sets `final_review: true`; neither command is claimed as the official judge invocation. The judge's model/seed delivery contract remains unresolved and is disclosed in `competition/SUBMISSION.md`.
 
 ## Platforms used
 

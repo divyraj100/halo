@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="432" viewBox="0 0 1160 432" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Base vs V1 joint success across development conditions</title>
+<desc id="figure-desc">Pinned Qwen/Qwen3-4B-Instruct-2507 base and V1 adapter; percentages Bars compare the pinned original Qwen base and the submitted V1 adapter. The plotted percentages come directly from the committed research results summary.</desc>
+<rect x="0" y="0" width="1160" height="432" fill="#ffffff"/>
+<text x="48" y="48" fill="#17212b" font-family="Arial, sans-serif" font-size="25" font-weight="700">Base vs V1 joint success across development conditions</text>
+<text x="48" y="78" fill="#4c5a67" font-family="Arial, sans-serif" font-size="15">Pinned Qwen/Qwen3-4B-Instruct-2507 base and V1 adapter; percentages</text>
+<rect x="345" y="98" width="15" height="15" rx="2" fill="#75879a"/>
+<text x="368" y="111" fill="#17212b" font-family="Arial, sans-serif" font-size="14">Base</text>
+<rect x="451" y="98" width="15" height="15" rx="2" fill="#147d76"/>
+<text x="474" y="111" fill="#17212b" font-family="Arial, sans-serif" font-size="14">V1</text>
+<line x1="345.0" y1="132" x2="345.0" y2="330" stroke="#dce2e7" stroke-width="1"/>
+<text x="345.0" y="122" text-anchor="middle" fill="#596775" font-family="Arial, sans-serif" font-size="13">0%</text>
+<line x1="496.2" y1="132" x2="496.2" y2="330" stroke="#dce2e7" stroke-width="1"/>
+<text x="496.2" y="122" text-anchor="middle" fill="#596775" font-family="Arial, sans-serif" font-size="13">25%</text>
+<line x1="647.5" y1="132" x2="647.5" y2="330" stroke="#dce2e7" stroke-width="1"/>
+<text x="647.5" y="122" text-anchor="middle" fill="#596775" font-family="Arial, sans-serif" font-size="13">50%</text>
+<line x1="798.8" y1="132" x2="798.8" y2="330" stroke="#dce2e7" stroke-width="1"/>
+<text x="798.8" y="122" text-anchor="middle" fill="#596775" font-family="Arial, sans-serif" font-size="13">75%</text>
+<line x1="950.0" y1="132" x2="950.0" y2="330" stroke="#dce2e7" stroke-width="1"/>
+<text x="950.0" y="122" text-anchor="middle" fill="#596775" font-family="Arial, sans-serif" font-size="13">100%</text>
+<text x="48" y="165" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Clean development — standard (n=160)</text>
+<rect x="345" y="147" width="306.28" height="16" rx="2" fill="#75879a"/>
+<text x="659.28" y="160" fill="#17212b" font-family="Arial, sans-serif" font-size="13">50.62%</text>
+<rect x="345" y="171" width="557.10" height="16" rx="2" fill="#147d76"/>
+<text x="910.10" y="184" fill="#17212b" font-family="Arial, sans-serif" font-size="13">92.08%</text>
+<text x="48" y="231" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Clean development — strong (n=160)</text>
+<rect x="345" y="213" width="182.76" height="16" rx="2" fill="#75879a"/>
+<text x="535.76" y="226" fill="#17212b" font-family="Arial, sans-serif" font-size="13">30.21%</text>
+<rect x="345" y="237" width="598.70" height="16" rx="2" fill="#147d76"/>
+<text x="951.70" y="250" fill="#17212b" font-family="Arial, sans-serif" font-size="13">98.96%</text>
+<text x="48" y="297" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Generalization development (n=60)</text>
+<rect x="345" y="279" width="144.53" height="16" rx="2" fill="#75879a"/>
+<text x="497.53" y="292" fill="#17212b" font-family="Arial, sans-serif" font-size="13">23.89%</text>
+<rect x="345" y="303" width="342.83" height="16" rx="2" fill="#147d76"/>
+<text x="695.83" y="316" fill="#17212b" font-family="Arial, sans-serif" font-size="13">56.67%</text>
+<text x="48" y="367" fill="#4c5a67" font-family="Arial, sans-serif" font-size="13">Mean over three matched inference seeds. Development results only; no final-holdout score is shown.</text>
+<text x="48" y="389" fill="#4c5a67" font-family="Arial, sans-serif" font-size="13">Generalization labels are resolver-derived, not independent expert annotations. Source SHA-256: 8cd48d3744d0fb4c25995e3313b05923f4013723af5af1b6a21044ed2d8da13c</text>
+</svg>

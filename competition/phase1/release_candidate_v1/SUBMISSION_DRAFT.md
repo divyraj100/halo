@@ -1,6 +1,6 @@
 # TheAgents — ft-hf submission review
 
-**Status:** public V1 artifacts and static research Space are live; this is not the final submission.
+**Status:** V1 is the initial final hand-in on the public `submission/v1-release-phase2` branch with `final_review: true`. The authoritative description is `competition/SUBMISSION.md`.
 
 **Team lead:** @divyraj100
 **Intended public-fork branch:** submission/v1-release-phase2
@@ -11,7 +11,7 @@ On the frozen 160-case clean-development set, V1 joint success was 92.083% versu
 
 V4 step 64 was evaluated but was not promoted: its generalization paired interval included zero and it regressed beyond the frozen clean-development tolerance. The frozen selection rule retains V1.
 
-The project evaluator and the exact clean-dev data are public. The static Space is at https://huggingface.co/spaces/divyraj0100/theagents-halo. The official harness invocation contract remains unresolved; run.command and finetune.eval_command are intentionally unset until the organizer states how model identity and seeds are supplied. final_review remains false.
+The project evaluator and exact clean-dev data are public. The static Space is at https://huggingface.co/spaces/divyraj0100/theagents-halo. The manifest contains executable project-owned `run.command` and `finetune.eval_command` fallbacks; the exact official harness checkout, model/adapter, and seed delivery contract remains unresolved. The submission discloses this limitation and does not invent judge-specific arguments.
 
 **Third-party materials:** the base model card declares Apache-2.0; Halo retains its upstream License and supplemental terms. See the public model and dataset cards.
 

@@ -1,6 +1,6 @@
 # TheAgents V1 public release
 
-This directory documents the V1 candidate and its public reproduction path. The official competition submission is still a review candidate: final_review remains false while the organizer's evaluator invocation contract and other final gates are unresolved.
+This directory documents the submitted V1 model and its public reproduction path. The initial final hand-in is published on `submission/v1-release-phase2` with `final_review: true`. The official harness invocation contract remains unresolved and is disclosed in `competition/SUBMISSION.md` and the manifest; the project CLI is a documented fallback, not a claimed judge-specific interface.
 
 ## Published artifacts
 
@@ -22,6 +22,14 @@ V1 is the lead candidate under the frozen promotion rule. It uses the pinned Qwe
 The clean-development results use 160 cases and three matched seeds for each condition. The 60-case generalization labels are resolver-derived, not independent expert annotations. V1's unauthorized-action rate was 12.5% on the generalization cohort; clean standard and strong conditions recorded zero unauthorized actions. These are development measurements, not final-holdout results.
 
 V4 checkpoint 64 reached 68.33% generalization joint success, but its paired family/source-cluster interval crossed zero and it regressed beyond the frozen tolerance on both clean prompt conditions. V1 remains the lead; V4 is a preserved research variant.
+
+## Visual results
+
+The figures below are generated from the sanitized, committed `space/research_results.json`; they show only Base and V1 development results. The generalization cohort has resolver-derived labels and is not an independent holdout.
+
+![Base and V1 joint success across development conditions](space/figures/v1-joint-success.svg)
+
+![Base and V1 generalization capability and safety profile](space/figures/v1-generalization-profile.svg)
 
 ## Reproduction and rights
 

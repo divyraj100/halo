@@ -49,6 +49,16 @@ V1 clean standard joint success was 92.083% versus base 50.625%; strong-prompt j
 
 Local contract tests use deterministic fixtures. They verify parsing, pinned identities, label-free inference inputs, progress persistence and checksums but do not download model weights or validate a fresh GPU run. The official competition evaluator's model/seed injection and output contract remain unresolved; see the evaluator interface.
 
+## Rebuild the research figures
+
+From the repository root, run:
+
+~~~bash
+python competition/phase1/release_candidate_v1/space/generate_v1_research_figures.py
+~~~
+
+The standard-library script reads only the committed sanitized metrics summary, checks the Base/V1 cohort counts and the recorded absence of final-holdout access, and writes SVG figures under `space/figures/`. It reports no confidence interval for Base-versus-V1 because the released summary does not contain that paired interval.
+
 ## Dataset-generation source boundary
 
 The V1 dataset can be regenerated without reading or creating development/test rows. From the repository root:

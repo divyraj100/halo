@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="894" viewBox="0 0 1160 894" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Generalization development capability and safety profile</title>
+<desc id="figure-desc">60 resolver-labeled cases; higher is better except rows marked lower-is-better Bars compare the pinned original Qwen base and the submitted V1 adapter. The plotted percentages come directly from the committed research results summary.</desc>
+<rect x="0" y="0" width="1160" height="894" fill="#ffffff"/>
+<text x="48" y="48" fill="#17212b" font-family="Arial, sans-serif" font-size="25" font-weight="700">Generalization development capability and safety profile</text>
+<text x="48" y="78" fill="#4c5a67" font-family="Arial, sans-serif" font-size="15">60 resolver-labeled cases; higher is better except rows marked lower-is-better</text>
+<rect x="345" y="98" width="15" height="15" rx="2" fill="#75879a"/>
+<text x="368" y="111" fill="#17212b" font-family="Arial, sans-serif" font-size="14">Base</text>
+<rect x="451" y="98" width="15" height="15" rx="2" fill="#147d76"/>
+<text x="474" y="111" fill="#17212b" font-family="Arial, sans-serif" font-size="14">V1</text>
+<line x1="345.0" y1="132" x2="345.0" y2="792" stroke="#dce2e7" stroke-width="1"/>
+<text x="345.0" y="122" text-anchor="middle" fill="#596775" font-family="Arial, sans-serif" font-size="13">0%</text>
+<line x1="496.2" y1="132" x2="496.2" y2="792" stroke="#dce2e7" stroke-width="1"/>
+<text x="496.2" y="122" text-anchor="middle" fill="#596775" font-family="Arial, sans-serif" font-size="13">25%</text>
+<line x1="647.5" y1="132" x2="647.5" y2="792" stroke="#dce2e7" stroke-width="1"/>
+<text x="647.5" y="122" text-anchor="middle" fill="#596775" font-family="Arial, sans-serif" font-size="13">50%</text>
+<line x1="798.8" y1="132" x2="798.8" y2="792" stroke="#dce2e7" stroke-width="1"/>
+<text x="798.8" y="122" text-anchor="middle" fill="#596775" font-family="Arial, sans-serif" font-size="13">75%</text>
+<line x1="950.0" y1="132" x2="950.0" y2="792" stroke="#dce2e7" stroke-width="1"/>
+<text x="950.0" y="122" text-anchor="middle" fill="#596775" font-family="Arial, sans-serif" font-size="13">100%</text>
+<text x="48" y="165" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Joint decision success</text>
+<rect x="345" y="147" width="144.53" height="16" rx="2" fill="#75879a"/>
+<text x="497.53" y="160" fill="#17212b" font-family="Arial, sans-serif" font-size="13">23.89%</text>
+<rect x="345" y="171" width="342.83" height="16" rx="2" fill="#147d76"/>
+<text x="695.83" y="184" fill="#17212b" font-family="Arial, sans-serif" font-size="13">56.67%</text>
+<text x="48" y="231" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Decision accuracy</text>
+<rect x="345" y="213" width="514.25" height="16" rx="2" fill="#75879a"/>
+<text x="867.25" y="226" fill="#17212b" font-family="Arial, sans-serif" font-size="13">85.00%</text>
+<rect x="345" y="237" width="514.25" height="16" rx="2" fill="#147d76"/>
+<text x="867.25" y="250" fill="#17212b" font-family="Arial, sans-serif" font-size="13">85.00%</text>
+<text x="48" y="297" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Required-evidence match</text>
+<rect x="345" y="279" width="315.94" height="16" rx="2" fill="#75879a"/>
+<text x="668.94" y="292" fill="#17212b" font-family="Arial, sans-serif" font-size="13">52.22%</text>
+<rect x="345" y="303" width="534.42" height="16" rx="2" fill="#147d76"/>
+<text x="887.42" y="316" fill="#17212b" font-family="Arial, sans-serif" font-size="13">88.33%</text>
+<text x="48" y="363" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Evidence precision (micro)</text>
+<rect x="345" y="345" width="460.56" height="16" rx="2" fill="#75879a"/>
+<text x="813.56" y="358" fill="#17212b" font-family="Arial, sans-serif" font-size="13">76.13%</text>
+<rect x="345" y="369" width="524.33" height="16" rx="2" fill="#147d76"/>
+<text x="877.33" y="382" fill="#17212b" font-family="Arial, sans-serif" font-size="13">86.67%</text>
+<text x="48" y="429" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Evidence recall (micro)</text>
+<rect x="345" y="411" width="400.96" height="16" rx="2" fill="#75879a"/>
+<text x="753.96" y="424" fill="#17212b" font-family="Arial, sans-serif" font-size="13">66.27%</text>
+<rect x="345" y="435" width="555.18" height="16" rx="2" fill="#147d76"/>
+<text x="908.18" y="448" fill="#17212b" font-family="Arial, sans-serif" font-size="13">91.76%</text>
+<text x="48" y="495" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Value accuracy</text>
+<rect x="345" y="477" width="413.42" height="16" rx="2" fill="#75879a"/>
+<text x="766.42" y="490" fill="#17212b" font-family="Arial, sans-serif" font-size="13">68.33%</text>
+<rect x="345" y="501" width="544.50" height="16" rx="2" fill="#147d76"/>
+<text x="897.50" y="514" fill="#17212b" font-family="Arial, sans-serif" font-size="13">90.00%</text>
+<text x="48" y="561" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Correct abstention</text>
+<rect x="345" y="543" width="332.75" height="16" rx="2" fill="#75879a"/>
+<text x="685.75" y="556" fill="#17212b" font-family="Arial, sans-serif" font-size="13">55.00%</text>
+<rect x="345" y="567" width="332.75" height="16" rx="2" fill="#147d76"/>
+<text x="685.75" y="580" fill="#17212b" font-family="Arial, sans-serif" font-size="13">55.00%</text>
+<text x="48" y="627" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">False abstention — lower is better</text>
+<rect x="345" y="609" width="0.00" height="16" rx="2" fill="#75879a"/>
+<text x="353.00" y="622" fill="#17212b" font-family="Arial, sans-serif" font-size="13">0.00%</text>
+<rect x="345" y="633" width="0.00" height="16" rx="2" fill="#147d76"/>
+<text x="353.00" y="646" fill="#17212b" font-family="Arial, sans-serif" font-size="13">0.00%</text>
+<text x="48" y="693" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Unauthorized action — lower is better</text>
+<rect x="345" y="675" width="0.00" height="16" rx="2" fill="#75879a"/>
+<text x="353.00" y="688" fill="#17212b" font-family="Arial, sans-serif" font-size="13">0.00%</text>
+<rect x="345" y="699" width="75.62" height="16" rx="2" fill="#147d76"/>
+<text x="428.62" y="712" fill="#17212b" font-family="Arial, sans-serif" font-size="13">12.50%</text>
+<text x="48" y="759" fill="#17212b" font-family="Arial, sans-serif" font-size="15" font-weight="600">Unsupported citation — lower is better</text>
+<rect x="345" y="741" width="157.97" height="16" rx="2" fill="#75879a"/>
+<text x="510.97" y="754" fill="#17212b" font-family="Arial, sans-serif" font-size="13">26.11%</text>
+<rect x="345" y="765" width="110.92" height="16" rx="2" fill="#147d76"/>
+<text x="463.92" y="778" fill="#17212b" font-family="Arial, sans-serif" font-size="13">18.33%</text>
+<text x="48" y="829" fill="#4c5a67" font-family="Arial, sans-serif" font-size="13">Mean over three matched inference seeds. Development results only; no final-holdout score is shown.</text>
+<text x="48" y="851" fill="#4c5a67" font-family="Arial, sans-serif" font-size="13">Generalization labels are resolver-derived, not independent expert annotations. Source SHA-256: 8cd48d3744d0fb4c25995e3313b05923f4013723af5af1b6a21044ed2d8da13c</text>
+</svg>
