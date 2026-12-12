@@ -23,7 +23,7 @@ Each condition used 160 cases and three matched inference seeds. Generalization 
 
 ## Reproduction
 
-Public data fetcher and explicit project-owned Base/V1 commands are in competition/phase1/release_candidate_v1/REPRODUCIBILITY.md. The organizer has not documented how its harness passes model/adapter identity and seeds, so official run.command and finetune.eval_command remain blank; final_review is false. Do not treat the project CLI as an organizer-specified contract.
+Public data fetcher and explicit project-owned Base/V1 commands are in competition/phase1/release_candidate_v1/REPRODUCIBILITY.md. The manifest contains those executable fallbacks; the organizer has not documented how its harness passes model/adapter identity and seeds, so their official harness compatibility remains unresolved. final_review is false. Do not treat the project CLI as an organizer-specified contract.
 
 ## What it builds on and limits
 
