@@ -1,6 +1,6 @@
-# TheAgents — submission review candidate
+# TheAgents — Halo competition submission
 
-**Status:** V1 artifacts and recorded research Space are public; this is not the final submission.
+**Status:** Initial final hand-in — V1 is the submitted candidate on `submission/v1-release-phase2`.
 
 **Track:** ft-hf · **Model:** Qwen/Qwen3-4B-Instruct-2507
 
@@ -23,7 +23,7 @@ Each condition used 160 cases and three matched inference seeds. Generalization 
 
 ## Reproduction
 
-Public data fetcher, train-only V1 dataset generator, and explicit project-owned Base/V1 commands are in competition/phase1/release_candidate_v1/REPRODUCIBILITY.md. Local regeneration exactly matches the published 616-row training artifact. The manifest contains executable project fallbacks, not a confirmed judge contract. As written, the matched run command cannot execute from the official base checkout because its evaluator modules are absent there; no approved bootstrap or model/seed injection contract is documented. The general 30-minute rerun allowance explicitly excludes model retraining and evaluation; the 1,920-generation comparison is not subject to that allowance. Its exact combined-command runtime remains unmeasured, so `run.minutes` is null. `final_review` remains false.
+Public data fetcher, train-only V1 dataset generator, and explicit project-owned Base/V1 commands are in competition/phase1/release_candidate_v1/REPRODUCIBILITY.md. Local regeneration exactly matches the published 616-row training artifact. The manifest contains executable project fallbacks, not a confirmed judge contract. As written, `run.command` cannot execute from the official base checkout because its evaluator modules are absent there; no approved bootstrap or model/seed injection contract is documented. The general 30-minute rerun allowance explicitly excludes model retraining and evaluation; the 1,920-generation comparison is not subject to that allowance. Its exact combined-command runtime remains unmeasured, so `run.minutes` is null. We accept and disclose this evaluator compatibility risk for this initial hand-in; official harness compatibility has not been verified. `final_review` is true in this hand-in commit.
 
 ## What it builds on and limits
 

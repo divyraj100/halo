@@ -159,7 +159,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -183,13 +183,14 @@ agents:
   - {name: "Codex", model: "GPT-6"}
   - {name: "Mistral Vibe", model: "mistral-large-4-0"}
 notes: >-
-  Non-final review candidate. Project-owned evaluator fallbacks are documented in
+  Initial final hand-in with V1 as the submitted model. Project-owned evaluator fallbacks are documented in
   competition/phase1/eval/JUDGE_EVALUATION_INTERFACE.md and use only published CLI
   options and immutable public artifacts. The run.command compares Base and V1; the
   finetune.eval_command scores pinned V1. These are not claimed as official judge
   injection arguments. As written, run.command fails from the official base checkout
   because its project evaluator modules are absent there; no approved bootstrap or model/seed
-  injection contract is documented. The official template's general 30-minute rerun allowance
+  injection contract is documented. This evaluator compatibility risk is accepted for this hand-in;
+  official harness compatibility is not claimed. The official template's general 30-minute rerun allowance
   expressly excludes model retraining and evaluation, so it does not cap the 1,920-generation
   comparator. Its exact end-to-end runtime remains unmeasured; run.minutes remains null. Existing
   480-generation Modal timings are operation-specific and do not measure this combined command. public_datasets.py separately fetches and verifies the frozen
