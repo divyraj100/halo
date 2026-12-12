@@ -6,7 +6,7 @@
 
 **Team lead:** @divyraj100 · **Intended public branch:** submission/v1-release-phase2
 **Best-use track claimed:** Modal (sponsored H100 training, evaluation, and recorded demonstration; see the public Space for operation-specific costs).
-**ft-hf announcement:** https://x.com/divyraj100/status/2131717160737366482
+**ft-hf announcement:** https://x.com/divyraj0100/status/2131717160737366482
 
 ## What changed and why
 
