@@ -24,7 +24,7 @@ The pinned Qwen model card declares Apache-2.0. Project-owned V1 code and datase
 
 - Halo 1.3.0 and Modal sponsored H100 compute: V1 training, matched model evaluations, and the 10-generation recorded demonstration. The V1 training receipt records $0.77317397 gross operation usage; the demo receipt records a $0.18607353 metered delta. These are operation-specific figures, not a consolidated total for all evaluation runs. No personal expenditure was recorded.
 - Hugging Face Hub: public V1 adapter, training and clean-development datasets, and the static recorded Space. No continuous GPU endpoint is deployed.
-- Later, separate candidate research used Mistral API, Firecrawl, and Linkup for candidate production and source discovery. These outputs were not adopted into V1 or its evaluations. This submission makes no partner best-use claim.
+- Later, separate candidate research used Mistral API, Firecrawl, and Linkup for candidate production and source discovery. These outputs were not adopted into V1 or its evaluations. This submission claims only the Modal best-use track, based on the sponsored H100 training, matched evaluation, and recorded demonstration described above. Firecrawl and Linkup are not claimed.
 
 ## Limitations
 

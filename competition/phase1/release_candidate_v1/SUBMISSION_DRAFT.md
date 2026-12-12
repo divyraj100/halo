@@ -15,4 +15,4 @@ The project evaluator and the exact clean-dev data are public. The static Space 
 
 **Third-party materials:** the base model card declares Apache-2.0; Halo retains its upstream License and supplemental terms. See the public model and dataset cards.
 
-**Platforms used:** Modal sponsored H100 for V1 training, evaluation, and recorded demo; Hugging Face Hub for the released adapter, datasets, and static Space. No live endpoint, public trajectory archive, partner-track claim, or final-holdout result is included.
+**Platforms used:** Modal sponsored H100 for V1 training, evaluation, and recorded demo; Hugging Face Hub for the released adapter, datasets, and static Space. No live endpoint, public trajectory archive, or final-holdout result is included. The submission claims the Modal best-use track; no Firecrawl, Linkup, or Lovable award is claimed.

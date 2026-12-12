@@ -5,7 +5,7 @@
 **Track:** ft-hf · **Model:** Qwen/Qwen3-4B-Instruct-2507
 
 **Team lead:** @divyraj100 · **Intended public branch:** submission/v1-release-phase2
-**Best-use tracks claimed:** none
+**Best-use track claimed:** Modal (sponsored H100 training, evaluation, and recorded demonstration; see the public Space for operation-specific costs).
 
 ## What changed and why
 
