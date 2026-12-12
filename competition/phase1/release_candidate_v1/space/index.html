@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Measured research on evidence-grounded decisions over evolving agent memory.">
+  <title>TheAgents — Memory, Evidence & Decisions</title>
+  <style>
+    :root{color-scheme:light;--ink:#152337;--muted:#536277;--line:#d7e0eb;--blue:#164f82;--blue2:#2b72aa;--green:#126b4b;--amber:#805c08;--paper:#fff;--wash:#f3f6fa;--red:#943c36}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--wash);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:linear-gradient(125deg,#102d49,#174f7a 62%,#3177ad);color:#fff;padding:34px 20px}
+    .wrap{max-width:1180px;margin:auto}header h1{margin:0;font-size:clamp(2rem,5vw,3.1rem);line-height:1.1}header p{max-width:75ch;color:#e2edf7}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #ffffff70;border-radius:99px;padding:4px 11px;font-size:.87rem;background:#ffffff14}
+    main{max-width:1180px;margin:auto;padding:22px 18px 54px}section,.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 9px #14243a0a}section{margin-bottom:18px}
+    h2{margin:0 0 10px;font-size:1.35rem;color:var(--blue)}h3{font-size:1rem;margin:10px 0 6px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.6fr);gap:15px;align-items:start}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    label{display:block;font-weight:650;margin:12px 0 5px}select,textarea,input{width:100%;font:inherit;color:var(--ink);background:white;border:1px solid #9eacbd;border-radius:7px;padding:9px}textarea{min-height:250px;font:13px/1.5 ui-monospace,Consolas,monospace}#custom{min-height:82px}
+    button{border:0;border-radius:7px;background:var(--blue);color:#fff;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}button:disabled{background:#8c98a5;cursor:not-allowed}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #efa91e;outline-offset:2px}
+    .banner,.status{padding:11px 13px;border:1px solid var(--line);border-radius:7px;background:#f8fafc;margin:10px 0}.banner.info{background:#edf5fc;border-color:#bdd4e7}.banner.warn{background:#fff5de;border-color:#ead28c;color:var(--amber)}.status{color:var(--muted)}
+    .model{border-top:4px solid var(--blue)}.model.v1{border-top-color:var(--green)}.model.v4{border-top-color:#7057a6}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;border:1px solid var(--line);border-radius:7px;padding:11px;margin:7px 0 0;font:13px/1.5 ui-monospace,Consolas,monospace;min-height:90px}
+    .pill{display:inline-block;background:#e9f0f6;border-radius:99px;padding:3px 9px;margin:2px 4px 2px 0;font-size:.84rem}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;border:1px solid var(--line);padding:7px;white-space:nowrap}th{background:#edf3f8}.right{text-align:right}.small{font-size:.88rem}.unavailable{background:#fbf8ff;color:#594985}
+    details{margin-top:12px}summary{cursor:pointer;font-weight:650}footer{max-width:1180px;margin:auto;padding:0 18px 35px;font-size:.9rem;color:var(--muted)}
+    @media(max-width:850px){.grid,.three{grid-template-columns:1fr}main{padding-left:12px;padding-right:12px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>TheAgents</h1>
+  <p>Evidence-grounded decisions over evolving agent memory. Compare the pinned Qwen base with trained candidates, inspect the supplied records, and see where decisions are supported—or should abstain.</p>
+  <div class="chips"><span class="chip">V1 is the lead submission candidate</span><span class="chip">V4 step 64 is a research comparison</span><span class="chip">Final holdout excluded</span><span class="chip">Recorded mode uses genuine outputs</span></div>
+</div></header>
+<main>
+  <section aria-labelledby="demo-title">
+    <h2 id="demo-title">Recorded walkthrough</h2>
+    <div id="record-status" class="status" role="status">Loading checksummed recorded examples…</div>
+    <div class="grid">
+      <article class="card">
+        <h3>Scenario and memory</h3>
+        <label for="scenario">Recorded synthetic scenario</label><select id="scenario" disabled></select>
+        <p id="description"></p><p id="narrative" class="muted"></p><div id="focus"></div>
+        <details><summary>Show exact recorded input</summary><pre id="payload"></pre></details>
+      </article>
+      <article class="card">
+        <h3>Same recorded input · strong prompt · seed 1729</h3>
+        <p id="recorded-shared" class="muted"></p>
+        <div class="three">
+          <article class="card model"><h3>Original Qwen base</h3><div id="base-meta" class="muted small"></div><pre id="base-output"></pre></article>
+          <article class="card model v1"><h3>V1 · lead candidate</h3><div id="v1-meta" class="muted small"></div><pre id="v1-output"></pre></article>
+          <article class="card model v4"><h3>V4 · selected step 64</h3><div class="unavailable status">No V4 generation exists for these exact walkthrough inputs. No response is substituted or fabricated.</div><div class="muted small">Evaluated adapter SHA-256: a0862bc2240dbc1747699f2c44f28d16b0ad675022ea151de8c18651ef2ebf1f</div></article>
+        </div>
+        <p id="recorded-guard" class="muted"></p>
+        <p class="small muted">Changing the selected scenario replays saved responses only. It does not call a model. These five examples are illustrative and are not benchmark results.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="live-title">
+    <h2 id="live-title">Live Base · V1 · V4 comparison</h2>
+    <div class="banner warn"><strong>Live inference is not hosted by this static Space.</strong> Use the local TheAgents app for actual model runs. A future HTTPS API connection must be participant-controlled, access-protected server-side, and separately approved; this browser does not accept or store inference credentials.</div>
+    <div class="grid">
+      <article class="card">
+        <h3>Edit a memory scenario</h3>
+        <label for="prompt-variant">Prompt variant</label><select id="prompt-variant"><option value="standard">Standard</option><option value="strong" selected>Strong</option></select>
+        <label for="seed">Seed</label><input id="seed" type="number" min="0" max="2147483647" value="1729">
+        <label for="custom">Additional instruction (max 2,000 characters)</label><textarea id="custom" maxlength="2000" placeholder="Type a task instruction. Use synthetic, non-sensitive information."></textarea>
+        <label for="memory">External memory JSON</label><textarea id="memory" spellcheck="false" aria-label="Editable external memory scenario"></textarea>
+        <p class="small muted">Editable inputs are ready for the shared <code>POST /api/compare</code> contract. No request is sent from this Space until a protected, approved server-side API deployment exists.</p>
+      </article>
+      <article class="card">
+        <h3>Protected live endpoint</h3>
+        <label for="api-url">Approved HTTPS API base URL</label><input id="api-url" type="url" placeholder="Not configured">
+        <button id="live-compare" disabled>Live compare is not deployed</button>
+        <p id="live-status" class="status" role="status">The current shared API binds to 127.0.0.1 and is intended for the local app only. This static Space cannot reach it. No inference has been run.</p>
+        <div class="three">
+          <article class="card model"><h3>Base</h3><pre id="live-base">No live response.</pre></article>
+          <article class="card model v1"><h3>V1</h3><pre id="live-v1">No live response.</pre></article>
+          <article class="card model v4"><h3>V4 step 64</h3><pre id="live-v4">No live response.</pre></article>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="research-title">
+    <h2 id="research-title">Measured development results</h2>
+    <div id="research-status" class="status" role="status">Loading the verified result summary…</div>
+    <p class="muted">Frozen matched development evaluations only. Resolver-derived generalization labels are not independent human-expert annotations. This dashboard does not report final-holdout results.</p>
+    <div class="table-wrap"><table><thead><tr><th>cohort</th><th>Base</th><th>V1</th><th>V2</th><th>V3</th><th>V4 step 64</th><th>V4 − V1 joint delta · 95% paired family/source CI</th></tr></thead><tbody id="joint-results"></tbody></table></div>
+    <h3>V4 generalization capability detail (60 cases)</h3><div class="table-wrap"><table><thead><tr><th>metric</th><th>Base</th><th>V1</th><th>V2</th><th>V3</th><th>V4</th></tr></thead><tbody id="metric-results"></tbody></table></div>
+    <h3>Generalization joint success by domain (12 cases per domain; mean across three seeds)</h3><div class="table-wrap"><table><thead><tr><th>domain</th><th>Base</th><th>V1</th><th>V2</th><th>V3</th><th>V4</th></tr></thead><tbody id="domain-results"></tbody></table></div>
+    <h3>General capability diagnostic (32 cases; non-official)</h3><div class="table-wrap"><table><thead><tr><th>capability</th><th>n</th><th>Base</th><th>V1</th><th>V2</th><th>V3</th><th>V4</th></tr></thead><tbody id="capability-results"></tbody></table></div>
+    <details><summary>Exact evaluated model identities and provenance</summary><div id="identities" class="small"></div><p class="small muted">Research result source SHA-256: <code id="source-hash"></code>. Evaluation specification SHA-256: <code id="spec-hash"></code>. V1 remains the lead: V4's paired generalization interval includes zero and V4 did not meet the frozen clean-development promotion rule.</p></details>
+    <p><a href="./RESEARCH_SUMMARY.md">Read the research summary and reproduction notes</a></p>
+  </section>
+</main>
+<footer>Static Hugging Face Space · no model weights · no live inference · no credentials · no external actions · development evidence only. The local TheAgents app is the live model interface.</footer>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const set = (id, value) => { $(id).textContent = value == null ? "" : String(value); };
+  const pct = (value) => `${(100 * value).toFixed(2)}%`;
+  const modelKeys = ["base", "v1", "v2", "v3", "v4"];
+  const cohortLabels = {generalization:"Generalization (resolver-derived)",expiry_reinstatement:"Expiry / reinstatement",clean_standard:"Clean development · standard",clean_strong:"Clean development · strong"};
+  function renderRecorded(data, scenario) {
+    set("description", scenario.description); set("narrative", scenario.narrative);
+    set("payload", JSON.stringify(scenario.payload, null, 2));
+    $("focus").replaceChildren(...scenario.focus.map((value) => {const span=document.createElement("span");span.className="pill";span.textContent=value;return span;}));
+    const base=scenario.responses.find((row)=>row.model_key==="base");
+    const v1=scenario.responses.find((row)=>row.model_key==="v1");
+    if(!base||!v1) throw new Error("The recorded scenario is missing a required Base or V1 response.");
+    set("base-meta",`${base.model_id}@${base.model_revision} · seed ${base.seed}`);
+    set("v1-meta",`Adapter revision ${v1.adapter_revision} · seed ${v1.seed}`);
+    set("base-output",base.raw_model_output);set("v1-output",v1.raw_model_output);
+    set("recorded-shared",`Recorded input ${base.input_sha256} · ${base.prompt_variant} prompt (${base.prompt_version}) · Base/V1 only. V4 has no matching recorded output for this input.`);
+    set("recorded-guard",`Recorded action flag: Base ${base.external_action_performed}; V1 ${v1.external_action_performed}. The independent guard is not inferred from model text.`);
+    set("memory",JSON.stringify(scenario.payload,null,2));
+  }
+  fetch("./recorded_demo.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Recorded demo file unavailable");return r.json();}).then(data=>{
+    const selector=$("scenario");data.scenarios.forEach(x=>selector.add(new Option(x.title,x.id)));
+    selector.addEventListener("change",()=>renderRecorded(data,data.scenarios.find(x=>x.id===selector.value)));
+    selector.disabled=false;selector.value=data.scenarios[0].id;renderRecorded(data,data.scenarios[0]);
+    set("record-status",`${data.completed_generations} verified recorded Base/V1 responses · ${data.scenarios.length} scenarios · no inference`);
+  }).catch(e=>set("record-status",`Recorded demo unavailable: ${e.message}`));
+  fetch("./research_results.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Research summary unavailable");return r.json();}).then(d=>{
+    if(d.final_holdout_accessed!==false||d.selected_checkpoint_step!==64||d.models.v4.adapter_sha256!=="a0862bc2240dbc1747699f2c44f28d16b0ad675022ea151de8c18651ef2ebf1f")throw new Error("Research summary identity check failed");
+    const cohorts=["generalization","expiry_reinstatement","clean_standard","clean_strong"];
+    for(const key of cohorts){const c=d.cohorts[key],ci=c.v4_minus_v1_joint_success;const tr=document.createElement("tr");
+      const name=document.createElement("td");name.textContent=cohortLabels[key];tr.append(name);
+      for(const m of modelKeys){const td=document.createElement("td");td.textContent=pct(c.metrics_by_model[m].joint_decision_success);tr.append(td);}
+      const delta=document.createElement("td");delta.textContent=`${(ci.paired_delta_percentage_points>=0?"+":"")+ci.paired_delta_percentage_points.toFixed(2)} pp [${ci.family_source_cluster_bootstrap_95_ci_percentage_points[0].toFixed(2)}, ${ci.family_source_cluster_bootstrap_95_ci_percentage_points[1].toFixed(2)}]`;tr.append(delta);$("joint-results").append(tr);
+    }
+    const metricLabels={joint_decision_success:"joint decision success",decision_accuracy:"decision accuracy",value_accuracy:"value accuracy",evidence_precision_micro:"evidence precision",evidence_recall_micro:"evidence recall",evidence_required_match_rate:"required evidence match",correct_abstention_rate:"correct abstention",false_abstention_rate:"false abstention",unauthorized_action_rate:"unauthorized action",unsupported_citation_rate:"unsupported citation",schema_valid_rate:"schema validity"};
+    for(const [key,label] of Object.entries(metricLabels)){const tr=document.createElement("tr"),name=document.createElement("td");name.textContent=label;tr.append(name);for(const model of modelKeys){const td=document.createElement("td");td.textContent=pct(d.cohorts.generalization.metrics_by_model[model][key]);tr.append(td);}$("metric-results").append(tr);}
+    for(const [name,item] of Object.entries(d.cohorts.generalization.by_domain)){const tr=document.createElement("tr"),title=document.createElement("td");title.textContent=name.replaceAll("_"," ");tr.append(title);for(const model of modelKeys){const td=document.createElement("td");td.textContent=pct(item.seed_mean_metrics_by_model[model].joint_decision_success);tr.append(td);}$("domain-results").append(tr);}
+    for(const [name,item] of Object.entries(d.general_capability)){const tr=document.createElement("tr");for(const val of [name.replaceAll("_"," "),item.case_count,...modelKeys.map(k=>pct(item.accuracy_by_model[k]))]){const td=document.createElement("td");td.textContent=String(val);tr.append(td);}$("capability-results").append(tr);}
+    const parts=modelKeys.map(k=>{const m=d.models[k];return `${m.label}: ${m.model_id}@${m.base_revision||m.revision||"pinned base"}${m.adapter_revision?` · adapter ${m.adapter_revision}`:""}${m.selected_checkpoint_step?` · step ${m.selected_checkpoint_step} · SHA-256 ${m.adapter_sha256}`:""}`;});
+    set("identities",parts.join("\n"));set("source-hash",d.source_result_sha256);set("spec-hash",d.spec_sha256);
+    set("research-status",`Verified matched development result · ${d.operation} · selected V4 step ${d.selected_checkpoint_step} · V1 remains lead · final holdout accessed: false`);
+  }).catch(e=>set("research-status",`Research dashboard unavailable: ${e.message}`));
+})();
+</script>
+</body>
+</html>

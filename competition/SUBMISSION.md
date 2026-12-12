@@ -1,45 +1,31 @@
-# Submission
+# TheAgents — submission review candidate
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**Status:** V1 artifacts and recorded research Space are public; this is not the final submission.
 
-## Track
+**Track:** ft-hf · **Model:** Qwen/Qwen3-4B-Instruct-2507
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+**Team lead:** @divyraj100 · **Intended public branch:** submission/v1-release-phase2
+**Best-use tracks claimed:** none
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We fine-tuned the pinned Qwen base with Halo/whitehalo 1.3.0 and LoRA on 616 project-authored synthetic training examples for 77 optimizer steps. The V1 adapter, train-only dataset, separate clean-development data, evaluator and recorded research Space are public at immutable Hub revisions. V1 remains the lead under the frozen selection rule; V4 checkpoint 64 was not promoted.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+| Clean-development condition | Base | V1 | Difference |
+|---|---:|---:|---:|
+| Standard prompt, joint success | 50.625% | 92.083% | +41.458 pp |
+| Strong prompt, joint success | 30.208% | 98.958% | +68.750 pp |
 
-## How to reproduce
+Each condition used 160 cases and three matched inference seeds. Generalization development was 23.89% for Base and 56.67% for V1; its labels are resolver-derived. No final-holdout score is claimed.
 
-```bash
-# the one command from run.command in submission.yaml
-```
+## Reproduction
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Public data fetcher and explicit project-owned Base/V1 commands are in competition/phase1/release_candidate_v1/REPRODUCIBILITY.md. The organizer has not documented how its harness passes model/adapter identity and seeds, so official run.command and finetune.eval_command remain blank; final_review is false. Do not treat the project CLI as an organizer-specified contract.
 
-## What it builds on
+## What it builds on and limits
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Builds on Halo 1.3.0 and Qwen/Qwen3-4B-Instruct-2507. Data are synthetic and structured; generalization labels are resolver-derived, and V1 recorded a 12.5% unauthorized-action rate on the 60-case generalization cohort. V2–V4 weights, raw trajectories, credentials and final-holdout material are excluded.
 
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+**Acknowledgment:** Competition rules accepted by @divyraj100 on 2026-12-03.

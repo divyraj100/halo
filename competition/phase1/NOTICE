@@ -1,0 +1,16 @@
+The source files and project-created artifacts in this directory are licensed under the
+Apache License, Version 2.0, as stated in LICENSE, subject to the exceptions below.
+
+This license applies only to the participant's separate project work under
+competition/phase1. It does not modify or replace the Halo License in the repository root
+or the licenses of any upstream Halo files.
+
+Third-party materials keep their own licenses and notices. The V1 model adapter follows
+the pinned Qwen base model license as required by the Halo competition guide. Model
+weights, evaluation outputs, private credentials, unreviewed source-backed provider data,
+and raw participant trajectories are not included in this code release candidate.
+
+Mistral Vibe contributed coding assistance to TheAgents application work (private PR #2,
+source work commit d6f7cc5). OpenAI Codex also assisted with implementation and evaluation.
+These agent disclosures do not imply that their service software or model weights are
+distributed here.

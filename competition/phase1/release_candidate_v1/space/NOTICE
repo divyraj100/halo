@@ -1,0 +1,5 @@
+TheAgents Space code and project-authored research documentation are licensed under Apache-2.0; see LICENSE.
+
+The recorded V1 model outputs correspond to the published TheAgents Qwen3-4B V1 adapter and pinned Qwen/Qwen3-4B-Instruct-2507 base model. The base model is licensed under Apache-2.0; see QWEN-LICENSE.txt and https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507.
+
+The Space contains recorded demonstration data only. It includes no model weights, performs no live inference, and contains no final-holdout material. Training code in the public Halo fork remains subject to the upstream Halo License and supplemental terms.

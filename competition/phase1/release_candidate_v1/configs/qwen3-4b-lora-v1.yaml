@@ -1,0 +1,50 @@
+# Public reproduction configuration for the frozen V1 recipe.
+# Materialize the pinned training artifact first with data.public_datasets.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+model_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+
+dataset:
+  - competition/phase1/.local-artifacts/public-data/training/train.jsonl
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+train_on_completions_only: true
+test_size: null
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+per_device_train_batch_size: 1
+num_train_epochs: 1.0
+max_steps: 77
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 4
+seed: 1729
+data_seed: 1729
+
+max_length: 20480
+packing: false
+output_dir: /tmp/theagents-qwen3-4b-v1-reproduction
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 7
+save_total_limit: 3
+save_only_model: true
+
+logging_steps: 5
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 0

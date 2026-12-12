@@ -114,3 +114,6 @@ keys/
 
 # Halo Competition: raw agent sessions stay out of git; the manifest says where the redacted archive goes
 /trajectories/
+
+# Public Hub datasets are materialized locally for clean-checkout reproduction.
+/competition/phase1/.local-artifacts/
