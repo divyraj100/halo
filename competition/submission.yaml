@@ -120,7 +120,7 @@ finetune:
     python -m halo.cli launch sft
     competition/phase1/release_candidate_v1/configs/qwen3-4b-lora-v1.yaml
   dataset: "https://huggingface.co/datasets/divyraj0100/halo-theagents-v1-dataset/tree/21fe3e0258abdc2075bd69f3d04c92cee26cd4c0" # immutable train-only package
-  dataset_code: "competition/phase1/data/public_datasets.py (fetches the frozen artifact; does not regenerate examples)"
+  dataset_code: "competition/phase1/data/generate_v1_training.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: >-
     python -m competition.phase1.data.public_datasets --kind clean-dev &&
@@ -187,11 +187,13 @@ notes: >-
   competition/phase1/eval/JUDGE_EVALUATION_INTERFACE.md and use only published CLI
   options and immutable public artifacts. The run.command compares Base and V1; the
   finetune.eval_command scores pinned V1. These are not claimed as official judge
-  injection arguments. The official base commit does not contain the project evaluator,
-  so base-checkout invocation compatibility remains unresolved. run.minutes is null
-  because the exact end-to-end fallback command has not been measured and no GPU run is
-  authorized here. dataset_code fetches and verifies the frozen training artifact; it
-  does not regenerate examples. V1 trained on 616 synthetic examples for 77 LoRA steps;
+  injection arguments. As written, run.command fails from the official base checkout
+  because its project evaluator modules are absent there; no approved bootstrap or model/seed
+  injection contract is documented. The 1,920-generation comparator has no exact H100 timing
+  receipt and has not been shown to fit the official repeated-run budget. run.minutes remains
+  null. A timing run would not resolve the base-checkout incompatibility, so none is proposed yet. public_datasets.py separately fetches and verifies the frozen
+  training artifact. dataset_code points to generate_v1_training.py, which regenerates only train rows and
+  matches the published 616-row dataset SHA-256. V1 trained on 616 synthetic examples for 77 LoRA steps;
   public adapter revision a0668f39b1b5a4579a4aea36a4d048cb9d9aef56; evaluated source
   revision 81ca1389f9c51c271e4b8e3d3185cd22e13f1a8a. V4 checkpoint 64 was not promoted.
   Mistral model identity is sourced from recorded session metadata and not asserted for

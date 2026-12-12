@@ -23,7 +23,7 @@ Each condition used 160 cases and three matched inference seeds. Generalization 
 
 ## Reproduction
 
-Public data fetcher and explicit project-owned Base/V1 commands are in competition/phase1/release_candidate_v1/REPRODUCIBILITY.md. The manifest contains those executable fallbacks; the organizer has not documented how its harness passes model/adapter identity and seeds, so their official harness compatibility remains unresolved. final_review is false. Do not treat the project CLI as an organizer-specified contract.
+Public data fetcher, train-only V1 dataset generator, and explicit project-owned Base/V1 commands are in competition/phase1/release_candidate_v1/REPRODUCIBILITY.md. Local regeneration exactly matches the published 616-row training artifact. The manifest contains executable project fallbacks, not a confirmed judge contract. As written, the matched run command cannot execute from the official base checkout because its evaluator modules are absent there; no approved bootstrap or model/seed injection contract is documented, and exact H100 runtime is unmeasured. `final_review` remains false.
 
 ## What it builds on and limits
 

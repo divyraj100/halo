@@ -51,4 +51,12 @@ Local contract tests use deterministic fixtures. They verify parsing, pinned ide
 
 ## Dataset-generation source boundary
 
-The official submission template describes `dataset_code` as the path of the code that generated the dataset. The public `competition/phase1/data/public_datasets.py` helper only downloads the immutable 616-row artifact and verifies its SHA-256 and row count; it does not regenerate the examples. The V1 package manifest records programmatic synthetic lineage (synthetic-eval-v3, seed 1729) and no provider or third-party training content. The source-generation program is not part of this public release, so byte-identical regeneration is not claimed. This remains a reproducibility limitation for organizer review.
+The V1 dataset can be regenerated without reading or creating development/test rows. From the repository root:
+
+~~~bash
+python -m competition.phase1.data.generate_v1_training --output /tmp/theagents-v1-train.jsonl
+~~~
+
+The original synthetic-eval-v3 construction is recorded in private Git history at `f5866614b530a92b9f70901cab70697a9894c214` (`generate_eval_suite.py`); the reviewed train-only SFT conversion is at `4fabbd2582f9d2982c07fcfe4f8cefd0c1a1bd48` (`prepare_reviewed_sft.py`). The standalone generator reconstructs the 40-pairs-per-category design with seed 1729, selects the seven train template groups per category (77 groups total), derives labels through the deterministic `scenario.py` resolver, formats assistant-supervised SFT messages with the strong prompt, and applies eight deterministic false-premise wording corrections. It writes no dev/test rows and reads no holdout files. Local regeneration produced exactly 616 rows with SHA-256 `5d75beb64cf739d7ea91ad72b0baa36706d827c00ef50dc3a1c8c0460efe4e47`, matching the published V1 training artifact. The published artifact is not modified by this process.
+
+`competition/phase1/data/public_datasets.py` remains the separate anonymous Hub materializer; it verifies and downloads the immutable artifact. The generator is project-authored and uses the same public schema/resolver and prompt code. The final-holdout material is neither needed nor included.
