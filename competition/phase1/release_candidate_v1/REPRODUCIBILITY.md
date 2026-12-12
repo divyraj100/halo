@@ -48,3 +48,7 @@ The one-model interface is competition/phase1/eval/judge_eval.py. It accepts the
 V1 clean standard joint success was 92.083% versus base 50.625%; strong-prompt joint success was 98.958% versus 30.208%, each over 160 cases and three matched seeds. Generalization joint success was 56.67% versus 23.89% on 60 resolver-labeled cases. V1 remains lead candidate after V4 step 64 failed the frozen promotion rule. No final-holdout inference or score is included.
 
 Local contract tests use deterministic fixtures. They verify parsing, pinned identities, label-free inference inputs, progress persistence and checksums but do not download model weights or validate a fresh GPU run. The official competition evaluator's model/seed injection and output contract remain unresolved; see the evaluator interface.
+
+## Dataset-generation source boundary
+
+The official submission template describes `dataset_code` as the path of the code that generated the dataset. The public `competition/phase1/data/public_datasets.py` helper only downloads the immutable 616-row artifact and verifies its SHA-256 and row count; it does not regenerate the examples. The V1 package manifest records programmatic synthetic lineage (synthetic-eval-v3, seed 1729) and no provider or third-party training content. The source-generation program is not part of this public release, so byte-identical regeneration is not claimed. This remains a reproducibility limitation for organizer review.

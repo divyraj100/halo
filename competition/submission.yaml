@@ -55,11 +55,17 @@ base_commit: "2e91de0e3aab1387d608845ecc3ec119c7924775"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: "competition/phase1/release_candidate_v1/configs/qwen3-4b-lora-v1.yaml" # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: "H100"   # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: >-
+    python -m competition.phase1.data.public_datasets --kind clean-dev &&
+    python -m competition.phase1.eval.compare_judge_models --eval-data
+    competition/phase1/.local-artifacts/public-data/clean-dev/clean-dev.jsonl
+    --output-directory /tmp/theagents-base-v1-clean-dev --download-public-adapter
+    --seeds 1729 2718 31415 --prompt-variants standard strong --device cuda:0
+    --allow-model-download
+  config: ""       # the explicit project evaluator does not use a Halo training config
+  gpus: 1
+  hardware: "H100"
+  minutes: null     # exact full command runtime not measured; no GPU run authorized
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -109,13 +115,24 @@ finetune:
   checkpoint: "divyraj0100/theagents-qwen3-4b-v1" # public V1 adapter repository
                         # make it public for your final submission.
   recipe: "competition/phase1/release_candidate_v1/configs/qwen3-4b-lora-v1.yaml" # Halo config
-  command: "python -m halo.cli launch sft competition/phase1/release_candidate_v1/configs/qwen3-4b-lora-v1.yaml" # native Halo trainer invocation
+  command: >-
+    python -m competition.phase1.data.public_datasets --kind training &&
+    python -m halo.cli launch sft
+    competition/phase1/release_candidate_v1/configs/qwen3-4b-lora-v1.yaml
   dataset: "https://huggingface.co/datasets/divyraj0100/halo-theagents-v1-dataset/tree/21fe3e0258abdc2075bd69f3d04c92cee26cd4c0" # immutable train-only package
   dataset_code: "competition/phase1/data/public_datasets.py (fetches the frozen artifact; does not regenerate examples)"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: >-
+    python -m competition.phase1.data.public_datasets --kind clean-dev &&
+    python -m competition.phase1.eval.judge_eval --eval-data
+    competition/phase1/.local-artifacts/public-data/clean-dev/clean-dev.jsonl
+    --output-directory /tmp/theagents-v1-clean-dev --model-key v1
+    --model-id Qwen/Qwen3-4B-Instruct-2507
+    --model-revision cdbee75f17c01a7cc42f958dc650907174af0554
+    --download-public-adapter --seeds 1729 2718 31415
+    --prompt-variants standard strong --device cuda:0 --allow-model-download
   eval_data: "https://huggingface.co/datasets/divyraj0100/halo-theagents-clean-dev-v1/resolve/4832e4734edb6401d9dc86a8e748c3ea28fa84e7/clean-dev.jsonl" # immutable clean-development file
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/divyraj100/status/2131717160737366482" # participant-published ft-hf announcement
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -165,7 +182,20 @@ artifacts: []       # raw evaluation outputs remain private and are not submitte
 agents:
   - {name: "Codex", model: "GPT-6"}
   - {name: "Mistral Vibe", model: "mistral-large-4-0"}
-notes: "Non-final review candidate. The official model/seed/working-directory invocation contract remains unanswered, so run.command and finetune.eval_command are intentionally blank; final_review remains false. Training used 616 synthetic examples and 77 LoRA optimizer steps on one H100. V4 checkpoint 64 was not promoted under the frozen selection rule. Public V1 revision: a0668f39b1b5a4579a4aea36a4d048cb9d9aef56; evaluated source revision: 81ca1389f9c51c271e4b8e3d3185cd22e13f1a8a. The dataset_code field materializes, but does not regenerate, the immutable training artifact. Mistral model identity is available from the recorded native session metadata and is not asserted for every turn."
+notes: >-
+  Non-final review candidate. Project-owned evaluator fallbacks are documented in
+  competition/phase1/eval/JUDGE_EVALUATION_INTERFACE.md and use only published CLI
+  options and immutable public artifacts. The run.command compares Base and V1; the
+  finetune.eval_command scores pinned V1. These are not claimed as official judge
+  injection arguments. The official base commit does not contain the project evaluator,
+  so base-checkout invocation compatibility remains unresolved. run.minutes is null
+  because the exact end-to-end fallback command has not been measured and no GPU run is
+  authorized here. dataset_code fetches and verifies the frozen training artifact; it
+  does not regenerate examples. V1 trained on 616 synthetic examples for 77 LoRA steps;
+  public adapter revision a0668f39b1b5a4579a4aea36a4d048cb9d9aef56; evaluated source
+  revision 81ca1389f9c51c271e4b8e3d3185cd22e13f1a8a. V4 checkpoint 64 was not promoted.
+  Mistral model identity is sourced from recorded session metadata and not asserted for
+  every turn.
 limitations: "Small synthetic structured development benchmarks may reward format or template learning; generalization labels are resolver-derived, not independent expert annotation. V1 had 12.5% unauthorized actions on the 60-case generalization cohort. No independent final-holdout result is reported. The judge invocation contract is unresolved."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

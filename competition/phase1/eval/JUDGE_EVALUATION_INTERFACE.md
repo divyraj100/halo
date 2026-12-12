@@ -76,7 +76,7 @@ The full paired command performs real model inference and downloads the pinned b
 
 ## Official competition harness boundary
 
-The official ft-hf template requires one eval command that scores the base and submitted model for three seeds, but it does not specify how the judge passes model/adapter identity, seed, working directory, or the stdout/exit-status contract. Organizers confirmed that no reference evaluator implementation was prescribed. Therefore the official finetune.eval_command remains blank; the project-owned commands above are explicit, executable interfaces and are not claimed to be organizer-specified arguments.
+The official ft-hf template requires a reproducible run command and an eval command, but it does not specify how the judge passes model/adapter identity, seed, working directory, or the stdout/exit-status contract. Organizers confirmed that no reference evaluator implementation was prescribed. The manifest now contains project-owned fallbacks: run.command invokes the matched Base/V1 comparator, and finetune.eval_command invokes the pinned V1 evaluator. Each first materializes the immutable public clean-development dataset and uses only documented project CLI flags. These are executable project commands, not organizer-specified arguments. The official base commit does not contain the project evaluator, so running the same run.command from the base checkout remains unverified. run.minutes remains null because the exact end-to-end command was not measured and no GPU run is authorized for this update.
 
 The one clarification required from the organizers is:
 
