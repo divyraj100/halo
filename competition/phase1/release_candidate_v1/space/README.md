@@ -5,7 +5,7 @@ colorFrom: green
 colorTo: blue
 sdk: static
 app_file: index.html
-short_description: Matched research results, uncertainty, methods, and genuine recorded examples.
+short_description: Matched research on decisions over changing agent memory.
 license: apache-2.0
 ---
 
