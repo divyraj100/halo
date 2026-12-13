@@ -5,7 +5,7 @@
 **Track:** ft-hf · **Model:** Qwen/Qwen3-4B-Instruct-2507
 
 **Team lead:** @divyraj100 · **Intended public branch:** submission/v1-release-phase2
-**Best-use track claimed:** Modal (sponsored H100 training, evaluation, and recorded demonstration; see the public Space for operation-specific costs).
+**Best-use tracks claimed:** Modal (sponsored H100 training, evaluation, and recorded demonstration) and Lovable (interactive research and memory application; participant/Lovable-reported tests and backend details are qualified in the [evidence note](phase1/release_candidate_v1/space/LOVABLE_BEST_USE_EVIDENCE.md)). The public research Space contains operation-specific Modal receipts and the Lovable evidence note; live GPU inference is not claimed as verified.
 **ft-hf announcement:** https://x.com/divyraj0100/status/2131763480273559987
 
 ## What changed and why

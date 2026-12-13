@@ -24,7 +24,8 @@ The pinned Qwen model card declares Apache-2.0. Project-owned V1 code and datase
 
 - Halo 1.3.0 and Modal sponsored H100 compute: V1 training, matched model evaluations, and the 10-generation recorded demonstration. The V1 training receipt records $0.77317397 gross operation usage; the demo receipt records a $0.18607353 metered delta. These are operation-specific figures, not a consolidated total for all evaluation runs. No personal expenditure was recorded.
 - Hugging Face Hub: public V1 adapter, training and clean-development datasets, and the static recorded Space. No continuous GPU endpoint is deployed.
-- Later, separate candidate research used Mistral API, Firecrawl, and Linkup for candidate production and source discovery. These outputs were not adopted into V1 or its evaluations. This submission claims only the Modal best-use track, based on the sponsored H100 training, matched evaluation, and recorded demonstration described above. Firecrawl and Linkup are not claimed.
+- Lovable was used to build and host TheAgents' interactive research and memory application. The participant and Lovable report 129 passing automated tests, desktop/mobile checks, server-side authentication, and a secure Modal bridge; these claims were not independently rerun, and end-to-end GPU inference is not verified. A 100-credit grant was claimed; exact consumption is unreported. See `space/LOVABLE_BEST_USE_EVIDENCE.md` for the evidence scope.
+- Later, separate candidate research used Mistral API, Firecrawl, and Linkup for candidate production and source discovery. These outputs were not adopted into V1 or its evaluations. The submission claims Modal and Lovable best-use tracks; Firecrawl and Linkup are not claimed.
 
 ## Limitations
 

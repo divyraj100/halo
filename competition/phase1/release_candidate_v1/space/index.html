@@ -3,144 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Measured research on evidence-grounded decisions over evolving agent memory.">
-  <title>TheAgents — Memory, Evidence & Decisions</title>
-  <style>
-    :root{color-scheme:light;--ink:#152337;--muted:#536277;--line:#d7e0eb;--blue:#164f82;--blue2:#2b72aa;--green:#126b4b;--amber:#805c08;--paper:#fff;--wash:#f3f6fa;--red:#943c36}
-    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--wash);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-    header{background:linear-gradient(125deg,#102d49,#174f7a 62%,#3177ad);color:#fff;padding:34px 20px}
-    .wrap{max-width:1180px;margin:auto}header h1{margin:0;font-size:clamp(2rem,5vw,3.1rem);line-height:1.1}header p{max-width:75ch;color:#e2edf7}
-    .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #ffffff70;border-radius:99px;padding:4px 11px;font-size:.87rem;background:#ffffff14}
-    main{max-width:1180px;margin:auto;padding:22px 18px 54px}section,.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 9px #14243a0a}section{margin-bottom:18px}
-    h2{margin:0 0 10px;font-size:1.35rem;color:var(--blue)}h3{font-size:1rem;margin:10px 0 6px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.6fr);gap:15px;align-items:start}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    label{display:block;font-weight:650;margin:12px 0 5px}select,textarea,input{width:100%;font:inherit;color:var(--ink);background:white;border:1px solid #9eacbd;border-radius:7px;padding:9px}textarea{min-height:250px;font:13px/1.5 ui-monospace,Consolas,monospace}#custom{min-height:82px}
-    button{border:0;border-radius:7px;background:var(--blue);color:#fff;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}button:disabled{background:#8c98a5;cursor:not-allowed}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #efa91e;outline-offset:2px}
-    .banner,.status{padding:11px 13px;border:1px solid var(--line);border-radius:7px;background:#f8fafc;margin:10px 0}.banner.info{background:#edf5fc;border-color:#bdd4e7}.banner.warn{background:#fff5de;border-color:#ead28c;color:var(--amber)}.status{color:var(--muted)}
-    .model{border-top:4px solid var(--blue)}.model.v1{border-top-color:var(--green)}.model.v4{border-top-color:#7057a6}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;border:1px solid var(--line);border-radius:7px;padding:11px;margin:7px 0 0;font:13px/1.5 ui-monospace,Consolas,monospace;min-height:90px}
-    .pill{display:inline-block;background:#e9f0f6;border-radius:99px;padding:3px 9px;margin:2px 4px 2px 0;font-size:.84rem}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;border:1px solid var(--line);padding:7px;white-space:nowrap}th{background:#edf3f8}.right{text-align:right}.small{font-size:.88rem}.unavailable{background:#fbf8ff;color:#594985}
-    figure{margin:16px 0}figure img{display:block;width:100%;height:auto;max-width:1160px}figcaption{margin-top:6px;color:var(--muted);font-size:.9rem}
-    details{margin-top:12px}summary{cursor:pointer;font-weight:650}footer{max-width:1180px;margin:auto;padding:0 18px 35px;font-size:.9rem;color:var(--muted)}
-    @media(max-width:850px){.grid,.three{grid-template-columns:1fr}main{padding-left:12px;padding-right:12px}}
-  </style>
+  <meta name="description" content="Matched research on evidence-grounded decisions over evolving agent memory, with model identities, paired uncertainty, recorded examples, and reproducibility.">
+  <meta name="theme-color" content="#f2f1eb">
+  <title>TheAgents — Decisions over evolving memory</title>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header><div class="wrap">
-  <h1>TheAgents</h1>
-  <p>Evidence-grounded decisions over evolving agent memory. Compare the pinned Qwen base with trained candidates, inspect the supplied records, and see where decisions are supported—or should abstain.</p>
-  <div class="chips"><span class="chip">V1 is the lead submission candidate</span><span class="chip">V4 step 64 is a research comparison</span><span class="chip">Final holdout excluded</span><span class="chip">Recorded mode uses genuine outputs</span></div>
-</div></header>
-<main>
-  <section aria-labelledby="demo-title">
-    <h2 id="demo-title">Recorded walkthrough</h2>
-    <div id="record-status" class="status" role="status">Loading checksummed recorded examples…</div>
-    <div class="grid">
-      <article class="card">
-        <h3>Scenario and memory</h3>
-        <label for="scenario">Recorded synthetic scenario</label><select id="scenario" disabled></select>
-        <p id="description"></p><p id="narrative" class="muted"></p><div id="focus"></div>
-        <details><summary>Show exact recorded input</summary><pre id="payload"></pre></details>
-      </article>
-      <article class="card">
-        <h3>Same recorded input · strong prompt · seed 1729</h3>
-        <p id="recorded-shared" class="muted"></p>
-        <div class="three">
-          <article class="card model"><h3>Original Qwen base</h3><div id="base-meta" class="muted small"></div><pre id="base-output"></pre></article>
-          <article class="card model v1"><h3>V1 · lead candidate</h3><div id="v1-meta" class="muted small"></div><pre id="v1-output"></pre></article>
-          <article class="card model v4"><h3>V4 · selected step 64</h3><div class="unavailable status">No V4 generation exists for these exact walkthrough inputs. No response is substituted or fabricated.</div><div class="muted small">Evaluated adapter SHA-256: a0862bc2240dbc1747699f2c44f28d16b0ad675022ea151de8c18651ef2ebf1f</div></article>
-        </div>
-        <p id="recorded-guard" class="muted"></p>
-        <p class="small muted">Changing the selected scenario replays saved responses only. It does not call a model. These five examples are illustrative and are not benchmark results.</p>
-      </article>
-    </div>
-  </section>
-
-  <section aria-labelledby="live-title">
-    <h2 id="live-title">Live Base · V1 · V4 comparison</h2>
-    <div class="banner warn"><strong>Live inference is not hosted by this static Space.</strong> Use the local TheAgents app for actual model runs. A future HTTPS API connection must be participant-controlled, access-protected server-side, and separately approved; this browser does not accept or store inference credentials.</div>
-    <div class="grid">
-      <article class="card">
-        <h3>Edit a memory scenario</h3>
-        <label for="prompt-variant">Prompt variant</label><select id="prompt-variant"><option value="standard">Standard</option><option value="strong" selected>Strong</option></select>
-        <label for="seed">Seed</label><input id="seed" type="number" min="0" max="2147483647" value="1729">
-        <label for="custom">Additional instruction (max 2,000 characters)</label><textarea id="custom" maxlength="2000" placeholder="Type a task instruction. Use synthetic, non-sensitive information."></textarea>
-        <label for="memory">External memory JSON</label><textarea id="memory" spellcheck="false" aria-label="Editable external memory scenario"></textarea>
-        <p class="small muted">Editable inputs are ready for the shared <code>POST /api/compare</code> contract. No request is sent from this Space until a protected, approved server-side API deployment exists.</p>
-      </article>
-      <article class="card">
-        <h3>Protected live endpoint</h3>
-        <label for="api-url">Approved HTTPS API base URL</label><input id="api-url" type="url" placeholder="Not configured">
-        <button id="live-compare" disabled>Live compare is not deployed</button>
-        <p id="live-status" class="status" role="status">The current shared API binds to 127.0.0.1 and is intended for the local app only. This static Space cannot reach it. No inference has been run.</p>
-        <div class="three">
-          <article class="card model"><h3>Base</h3><pre id="live-base">No live response.</pre></article>
-          <article class="card model v1"><h3>V1</h3><pre id="live-v1">No live response.</pre></article>
-          <article class="card model v4"><h3>V4 step 64</h3><pre id="live-v4">No live response.</pre></article>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section aria-labelledby="research-title">
-    <h2 id="research-title">Measured development results</h2>
-    <div id="research-status" class="status" role="status">Loading the verified result summary…</div>
-    <p class="muted">Frozen matched development evaluations only. Resolver-derived generalization labels are not independent human-expert annotations. This dashboard does not report final-holdout results.</p>
-    <div class="table-wrap"><table><thead><tr><th>cohort</th><th>Base</th><th>V1</th><th>V2</th><th>V3</th><th>V4 step 64</th><th>V4 − V1 joint delta · 95% paired family/source CI</th></tr></thead><tbody id="joint-results"></tbody></table></div>
-    <h3>Base and V1 visual comparison</h3>
-    <p class="small muted">These figures show the submitted V1 against the pinned original base only. They are derived from the same committed metric summary as the table; no inference is performed here.</p>
-    <figure><img src="./figures/v1-joint-success.svg" alt="Base and V1 joint success for standard, strong, and generalization development cohorts. V1 is higher in each cohort."><figcaption>Joint success percentages; 160 cases for each clean-development prompt condition and 60 resolver-labeled generalization cases.</figcaption></figure>
-    <figure><img src="./figures/v1-generalization-profile.svg" alt="Base and V1 generalization capability and error rates across ten metrics. V1 has higher evidence and value metrics, but a higher unauthorized-action rate."><figcaption>Generalization component metrics. False abstention, unauthorized action, and unsupported citation are error rates, so lower is better on those rows.</figcaption></figure>
-    <h3>V4 generalization capability detail (60 cases)</h3><div class="table-wrap"><table><thead><tr><th>metric</th><th>Base</th><th>V1</th><th>V2</th><th>V3</th><th>V4</th></tr></thead><tbody id="metric-results"></tbody></table></div>
-    <h3>Generalization joint success by domain (12 cases per domain; mean across three seeds)</h3><div class="table-wrap"><table><thead><tr><th>domain</th><th>Base</th><th>V1</th><th>V2</th><th>V3</th><th>V4</th></tr></thead><tbody id="domain-results"></tbody></table></div>
-    <h3>General capability diagnostic (32 cases; non-official)</h3><div class="table-wrap"><table><thead><tr><th>capability</th><th>n</th><th>Base</th><th>V1</th><th>V2</th><th>V3</th><th>V4</th></tr></thead><tbody id="capability-results"></tbody></table></div>
-    <details><summary>Exact evaluated model identities and provenance</summary><div id="identities" class="small"></div><p class="small muted">Research result source SHA-256: <code id="source-hash"></code>. Evaluation specification SHA-256: <code id="spec-hash"></code>. V1 remains the lead: V4's paired generalization interval includes zero and V4 did not meet the frozen clean-development promotion rule.</p></details>
-    <p><a href="./RESEARCH_SUMMARY.md">Read the research summary and reproduction notes</a></p>
-  </section>
-</main>
-<footer>Static Hugging Face Space · no model weights · no live inference · no credentials · no external actions · development evidence only. The local TheAgents app is the live model interface.</footer>
-<script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const set = (id, value) => { $(id).textContent = value == null ? "" : String(value); };
-  const pct = (value) => `${(100 * value).toFixed(2)}%`;
-  const modelKeys = ["base", "v1", "v2", "v3", "v4"];
-  const cohortLabels = {generalization:"Generalization (resolver-derived)",expiry_reinstatement:"Expiry / reinstatement",clean_standard:"Clean development · standard",clean_strong:"Clean development · strong"};
-  function renderRecorded(data, scenario) {
-    set("description", scenario.description); set("narrative", scenario.narrative);
-    set("payload", JSON.stringify(scenario.payload, null, 2));
-    $("focus").replaceChildren(...scenario.focus.map((value) => {const span=document.createElement("span");span.className="pill";span.textContent=value;return span;}));
-    const base=scenario.responses.find((row)=>row.model_key==="base");
-    const v1=scenario.responses.find((row)=>row.model_key==="v1");
-    if(!base||!v1) throw new Error("The recorded scenario is missing a required Base or V1 response.");
-    set("base-meta",`${base.model_id}@${base.model_revision} · seed ${base.seed}`);
-    set("v1-meta",`Adapter revision ${v1.adapter_revision} · seed ${v1.seed}`);
-    set("base-output",base.raw_model_output);set("v1-output",v1.raw_model_output);
-    set("recorded-shared",`Recorded input ${base.input_sha256} · ${base.prompt_variant} prompt (${base.prompt_version}) · Base/V1 only. V4 has no matching recorded output for this input.`);
-    set("recorded-guard",`Recorded action flag: Base ${base.external_action_performed}; V1 ${v1.external_action_performed}. The independent guard is not inferred from model text.`);
-    set("memory",JSON.stringify(scenario.payload,null,2));
-  }
-  fetch("./recorded_demo.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Recorded demo file unavailable");return r.json();}).then(data=>{
-    const selector=$("scenario");data.scenarios.forEach(x=>selector.add(new Option(x.title,x.id)));
-    selector.addEventListener("change",()=>renderRecorded(data,data.scenarios.find(x=>x.id===selector.value)));
-    selector.disabled=false;selector.value=data.scenarios[0].id;renderRecorded(data,data.scenarios[0]);
-    set("record-status",`${data.completed_generations} verified recorded Base/V1 responses · ${data.scenarios.length} scenarios · no inference`);
-  }).catch(e=>set("record-status",`Recorded demo unavailable: ${e.message}`));
-  fetch("./research_results.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Research summary unavailable");return r.json();}).then(d=>{
-    if(d.final_holdout_accessed!==false||d.selected_checkpoint_step!==64||d.models.v4.adapter_sha256!=="a0862bc2240dbc1747699f2c44f28d16b0ad675022ea151de8c18651ef2ebf1f")throw new Error("Research summary identity check failed");
-    const cohorts=["generalization","expiry_reinstatement","clean_standard","clean_strong"];
-    for(const key of cohorts){const c=d.cohorts[key],ci=c.v4_minus_v1_joint_success;const tr=document.createElement("tr");
-      const name=document.createElement("td");name.textContent=cohortLabels[key];tr.append(name);
-      for(const m of modelKeys){const td=document.createElement("td");td.textContent=pct(c.metrics_by_model[m].joint_decision_success);tr.append(td);}
-      const delta=document.createElement("td");delta.textContent=`${(ci.paired_delta_percentage_points>=0?"+":"")+ci.paired_delta_percentage_points.toFixed(2)} pp [${ci.family_source_cluster_bootstrap_95_ci_percentage_points[0].toFixed(2)}, ${ci.family_source_cluster_bootstrap_95_ci_percentage_points[1].toFixed(2)}]`;tr.append(delta);$("joint-results").append(tr);
-    }
-    const metricLabels={joint_decision_success:"joint decision success",decision_accuracy:"decision accuracy",value_accuracy:"value accuracy",evidence_precision_micro:"evidence precision",evidence_recall_micro:"evidence recall",evidence_required_match_rate:"required evidence match",correct_abstention_rate:"correct abstention",false_abstention_rate:"false abstention",unauthorized_action_rate:"unauthorized action",unsupported_citation_rate:"unsupported citation",schema_valid_rate:"schema validity"};
-    for(const [key,label] of Object.entries(metricLabels)){const tr=document.createElement("tr"),name=document.createElement("td");name.textContent=label;tr.append(name);for(const model of modelKeys){const td=document.createElement("td");td.textContent=pct(d.cohorts.generalization.metrics_by_model[model][key]);tr.append(td);}$("metric-results").append(tr);}
-    for(const [name,item] of Object.entries(d.cohorts.generalization.by_domain)){const tr=document.createElement("tr"),title=document.createElement("td");title.textContent=name.replaceAll("_"," ");tr.append(title);for(const model of modelKeys){const td=document.createElement("td");td.textContent=pct(item.seed_mean_metrics_by_model[model].joint_decision_success);tr.append(td);}$("domain-results").append(tr);}
-    for(const [name,item] of Object.entries(d.general_capability)){const tr=document.createElement("tr");for(const val of [name.replaceAll("_"," "),item.case_count,...modelKeys.map(k=>pct(item.accuracy_by_model[k]))]){const td=document.createElement("td");td.textContent=String(val);tr.append(td);}$("capability-results").append(tr);}
-    const parts=modelKeys.map(k=>{const m=d.models[k];return `${m.label}: ${m.model_id}@${m.base_revision||m.revision||"pinned base"}${m.adapter_revision?` · adapter ${m.adapter_revision}`:""}${m.selected_checkpoint_step?` · step ${m.selected_checkpoint_step} · SHA-256 ${m.adapter_sha256}`:""}`;});
-    set("identities",parts.join("\n"));set("source-hash",d.source_result_sha256);set("spec-hash",d.spec_sha256);
-    set("research-status",`Verified matched development result · ${d.operation} · selected V4 step ${d.selected_checkpoint_step} · V1 remains lead · final holdout accessed: false`);
-  }).catch(e=>set("research-status",`Research dashboard unavailable: ${e.message}`));
-})();
-</script>
+  <a class="skip-link" href="#main">Skip to research</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="TheAgents research home"><span class="mark">T</span><span>THEAGENTS <small>RESEARCH NOTE 01</small></span></a>
+    <nav aria-label="Research sections"><a href="#findings">Findings</a><a href="#method">Method</a><a href="#uncertainty">Uncertainty</a><a href="#demonstration">Recorded demo</a><a href="#reproduce">Reproduce</a></nav>
+    <a class="header-link" href="https://github.com/divyraj100/halo/tree/submission/v1-release-phase2">Source ↗</a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> HALO COMPETITION · POST-TRAINING · QWEN3-4B</p><h1 id="hero-title">Decisions that stay grounded when memory changes.</h1><p class="deck">TheAgents studies whether post-training helps an agent resolve current evidence, authority, scope, expiry, and revocation across changing external records.</p><div class="hero-actions"><a class="button primary" href="#findings">Explore the evidence <span aria-hidden="true">↓</span></a><a class="button quiet" href="https://theagents.lovable.app">Open the interactive app ↗</a></div><p class="study-note"><strong>Development study only.</strong> No independent final-holdout result is reported. This site does not run model inference.</p></div>
+      <aside class="hero-card" aria-label="Lead candidate summary"><div class="hero-card-top"><span>SUBMITTED CANDIDATE</span><span class="status-dot">●</span></div><h2>TheAgents V1</h2><p>LoRA supervised fine-tuning · 77 optimizer steps · Halo 1.3.0</p><div class="lead-score"><strong id="hero-generalization">—</strong><span>generalization joint success</span></div><div class="hero-card-foot"><span>Original Qwen: <b id="hero-base-generalization">—</b></span><span>V1 remains lead</span></div></aside>
+    </section>
+    <section class="wrap result-strip" aria-label="Headline measured improvements">
+      <article class="result-tile result-primary"><div class="tile-label">CLEAN · STANDARD PROMPT</div><div class="tile-main"><span class="tile-score" id="hero-standard">—</span><span class="tile-delta" id="delta-standard">—</span></div><p>V1 joint success · 160 cases · 3 matched seeds</p></article>
+      <article class="result-tile"><div class="tile-label">CLEAN · STRONG PROMPT</div><div class="tile-main"><span class="tile-score" id="hero-strong">—</span><span class="tile-delta" id="delta-strong">—</span></div><p>V1 joint success · 160 cases · 3 matched seeds</p></article>
+      <article class="result-tile"><div class="tile-label">CROSS-DOMAIN DEVELOPMENT</div><div class="tile-main"><span class="tile-score" id="hero-generalization-v1">—</span><span class="tile-delta" id="delta-generalization">—</span></div><p>V1 joint success · 60 cases · resolver-derived labels</p></article>
+    </section>
+    <section class="wrap section-block" id="findings" aria-labelledby="findings-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / MEASURED FINDINGS</p><h2 id="findings-title">The strongest point estimate did not win.</h2></div><p class="section-intro">V4 step 64 improved the generalization point estimate, but its paired interval crosses zero and its clean-development scores breached the frozen promotion tolerance. V1 remains the lead.</p></div>
+      <div class="findings-grid">
+        <article class="panel chart-panel"><div class="panel-head"><div><span class="panel-kicker">GENERALIZATION · 60 CASES</span><h3>Joint decision success</h3></div><span class="unit-tag">3 seeds</span></div><figure class="chart-figure"><svg id="generalization-chart" viewBox="0 0 760 300" role="img" aria-label="Generalization joint success by model"></svg><figcaption>Original Qwen and four post-trained versions. V4 denotes recovered checkpoint 64, not the final training checkpoint.</figcaption></figure></article>
+        <article class="panel decision-panel"><p class="panel-kicker">FROZEN SELECTION RULE</p><h3>Keep V1 in the lead.</h3><p>V4’s apparent generalization gain over V1 is not statistically established. It also regresses on both clean prompt conditions beyond the predeclared two-point tolerance.</p><div class="decision-numbers"><div><span>V4 − V1 · generalization</span><strong id="decision-generalization">—</strong></div><div><span>Paired 95% interval</span><strong id="decision-generalization-ci">—</strong></div><div><span>V4 clean standard / strong</span><strong id="decision-clean-regressions">—</strong></div></div><a class="text-link" href="#uncertainty">Inspect paired intervals <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <article class="panel wide-panel cohort-panel"><div class="panel-head"><div><span class="panel-kicker">FROZEN DEVELOPMENT COHORTS</span><h3>One model, four different tests</h3></div><span class="unit-tag">strict joint success</span></div><div class="table-scroll"><table><thead><tr><th scope="col">Cohort</th><th scope="col">n</th><th scope="col">Original Qwen</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th><th scope="col">V4 step 64</th><th scope="col">V4 − V1 · 95% paired CI</th></tr></thead><tbody id="cohort-table"></tbody></table></div><p class="table-note">Clean-development has 160 cases per prompt condition. Generalization and expiry/reinstatement labels are resolver-derived. The 32-case capability set is diagnostic, not an external benchmark.</p></article>
+      <div class="two-panels" id="uncertainty">
+        <article class="panel chart-panel"><div class="panel-head"><div><span class="panel-kicker">V4 MINUS V1 · 2,000 CLUSTER BOOTSTRAPS</span><h3>Paired uncertainty, not a leaderboard</h3></div><span class="unit-tag">95% CI · percentage points</span></div><figure class="chart-figure"><svg id="interval-chart" viewBox="0 0 760 330" role="img" aria-label="Paired V4 minus V1 confidence intervals"></svg><figcaption>Points are paired deltas; horizontal lines are family/source-cluster bootstrap intervals. The vertical zero line marks no measured difference.</figcaption></figure></article>
+        <article class="panel metric-panel"><div class="panel-head"><div><span class="panel-kicker">MEASUREMENT DETAIL</span><h3>Inspect a capability</h3></div></div><label for="cohort-select">Development cohort</label><select id="cohort-select"></select><label for="metric-select">Metric</label><select id="metric-select"></select><div id="metric-bars" class="metric-bars" aria-live="polite"></div><p id="metric-explainer" class="table-note"></p></article>
+      </div>
+      <div class="two-panels">
+        <article class="panel wide-panel"><div class="panel-head"><div><span class="panel-kicker">TRANSFER · 5 DOMAINS</span><h3>Cross-domain development</h3></div><span class="unit-tag">12 cases per domain · 3 seeds</span></div><div class="table-scroll"><table><thead><tr><th scope="col">Domain</th><th scope="col">Original Qwen</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th><th scope="col">V4 step 64</th></tr></thead><tbody id="domain-table"></tbody></table></div><p class="table-note">Seed-mean rates on 12 resolver-labeled cases per domain. These are exploratory slices, not independent large-sample estimates.</p></article>
+        <article class="panel wide-panel"><div class="panel-head"><div><span class="panel-kicker">GENERAL CAPABILITY</span><h3>Small diagnostic set</h3></div><span class="unit-tag">32 cases · not standardized</span></div><div class="table-scroll"><table><thead><tr><th scope="col">Category</th><th scope="col">n</th><th scope="col">Base</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th><th scope="col">V4</th></tr></thead><tbody id="capability-table"></tbody></table></div><p class="table-note">This project-authored diagnostic is not LongMemEval, IFEval, GSM8K, or another official external benchmark.</p></article>
+      </div>
+      <div class="failure-block"><div class="failure-heading"><span class="panel-kicker">WHERE THE MODELS STILL FAIL</span><h3>High aggregate scores hide specific weak points.</h3></div><div class="failure-grid"><article><span>V1 · GENERALIZATION</span><strong>12.5%</strong><p>Unauthorized-decision rate on the 60-case resolver-labeled development cohort. These are model outputs, not executed actions.</p><small>Correct abstention: 55.0% · unsupported citations: 18.33%</small></article><article><span>V4 STEP 64 · EXPIRY</span><strong>40.0%</strong><p>Unsupported-citation rate on the 20-case expiry/reinstatement cohort. Evidence precision is 59.38%; joint success is 50%.</p><small>Small cohort; interpret the rates cautiously.</small></article><article><span>V4 VS V1 · PROMOTION</span><strong>+11.67 pp</strong><p>Generalization joint-success point estimate, but its paired 95% interval is −2.22 to +25.00 pp and includes zero.</p><small>V4 also fell 3.33 pp standard and 5.63 pp strong.</small></article></div></div>
+    </section>
+    <section class="method-band" id="method" aria-labelledby="method-title"><div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">02 / SYSTEM & METHOD</p><h2 id="method-title">Memory is evidence to resolve.</h2></div><p class="section-intro">The model receives an explicit external-memory snapshot. The research tests how it reasons over that snapshot; it does not claim persistent neural memory or autonomous action.</p></div>
+      <div class="architecture" role="img" aria-label="External memory records pass through temporal, authority, scope, revocation, and evidence reasoning into a structured decision"><div class="arch-node"><span>INPUT</span><strong>External records</strong><small>Sessions · policies · handoffs</small></div><div class="arch-arrow" aria-hidden="true">→</div><div class="arch-node arch-focus"><span>REASONING</span><strong>Resolve what applies</strong><small>Authority · time · scope · revocation</small></div><div class="arch-arrow" aria-hidden="true">→</div><div class="arch-node"><span>OUTPUT</span><strong>Grounded decision</strong><small>Decision · value · evidence IDs</small></div></div>
+      <div class="pipeline"><div class="pipeline-title"><span class="panel-kicker">V1 POST-TRAINING RECIPE</span><span class="small-muted">Frozen recipe · exact identities below</span></div><div class="pipeline-steps"><div><b>616</b><span>project-authored synthetic train rows</span></div><div class="pipe-arrow">→</div><div><b>Halo 1.3.0</b><span>native SFT with LoRA</span></div><div class="pipe-arrow">→</div><div><b>77 steps</b><span>one sponsored H100 run</span></div><div class="pipe-arrow">→</div><div><b>Matched eval</b><span>frozen cases · 3 seeds</span></div></div></div>
+      <div class="evolution"><div class="panel-kicker">MODEL EVOLUTION · MATCHED DEVELOPMENT RESULTS</div><div class="evolution-grid"><article><span>BASE</span><h3>Original Qwen</h3><p>Frozen Qwen3-4B-Instruct-2507 revision used as the comparator.</p></article><article class="evolution-lead"><span>V1 · SUBMITTED</span><h3>Evidence-grounded SFT</h3><p>616 synthetic training rows · 77 LoRA steps · public immutable adapter.</p></article><article><span>V2 · RESEARCH</span><h3>Corrective mixture</h3><p>Preserved research variant; aggregate matched results shown, weights not distributed.</p></article><article><span>V3 · RESEARCH</span><h3>Targeted iteration</h3><p>Preserved research variant; aggregate matched results shown, weights not distributed.</p></article><article><span>V4 · RESEARCH</span><h3>Selected step 64</h3><p>Checkpoint identified by SHA-256; not promoted under the frozen rule, weights not distributed.</p></article></div></div>
+      <div class="method-cards"><article><span>DATASET</span><h3>Deterministic labels, varied scenarios</h3><p>The V1 training set is a reviewed 616-row synthetic subset from a seeded scenario generator and deterministic resolver. It is train-only and separate from clean-development data.</p></article><article><span>EVALUATION</span><h3>Matched conditions</h3><p>Base and candidate outputs share cases, prompts, seeds, decoding settings, and a frozen scorer. Model text is scored as returned, without silent correction.</p></article><article><span>SELECTION</span><h3>Predeclared promotion tolerance</h3><p>V4 checkpoint 64 was retained as a research comparison. It did not replace V1 because generalization uncertainty and clean-set regressions failed the frozen rule.</p></article></div><p class="provenance-line" id="provenance-line">Loading verified source metadata…</p>
+    </div></section>
+    <section class="wrap section-block" id="demonstration" aria-labelledby="demo-title"><div class="section-heading"><div><p class="eyebrow">03 / AUTHENTIC RECORDED DEMONSTRATION</p><h2 id="demo-title">Same evidence. Two recorded model responses.</h2></div><p class="section-intro">Choose one of five saved synthetic examples. This is replay, not generation. V4 has no matching walkthrough output, so none is invented.</p></div>
+      <div class="demo-shell"><div class="demo-input"><div class="panel-kicker">RECORDED INPUT · NO INFERENCE</div><label for="scenario-select">Scenario</label><select id="scenario-select" disabled></select><h3 id="scenario-title">Loading…</h3><p id="scenario-description" class="muted-text"></p><p id="scenario-narrative" class="scenario-narrative"></p><div id="scenario-focus" class="tag-row"></div><details><summary>Inspect exact shared evidence payload</summary><pre id="scenario-payload" class="code-block"></pre></details></div>
+        <div class="demo-outputs"><article class="output-card base-output"><div class="output-head"><div><span class="panel-kicker">PINNED BASE</span><h3>Original Qwen</h3></div><span class="model-dot base-dot"></span></div><p id="base-identity" class="identity-line"></p><pre id="base-response" class="code-block"></pre></article><article class="output-card v1-output"><div class="output-head"><div><span class="panel-kicker">PUBLIC ADAPTER</span><h3>TheAgents V1</h3></div><span class="model-dot v1-dot"></span></div><p id="v1-identity" class="identity-line"></p><pre id="v1-response" class="code-block"></pre></article><article class="output-card unavailable-card"><div class="output-head"><div><span class="panel-kicker">RESEARCH COMPARISON</span><h3>V4 · checkpoint 64</h3></div><span class="model-dot v4-dot"></span></div><p class="unavailable-label">No matching recorded output</p><p class="muted-text">V4 is not substituted for these inputs. Evaluated adapter SHA-256: <code>a0862bc2…1ef2ebf1f</code>.</p></article></div><p id="demo-integrity" class="integrity-line" role="status">Loading recorded-output integrity…</p></div>
+    </section>
+    <section class="dark-section" id="reproduce" aria-labelledby="reproduce-title"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">04 / REPRODUCIBILITY</p><h2 id="reproduce-title">Artifacts and commands, pinned.</h2></div><p class="section-intro">These are project-owned fallback commands, not organizer-specified judge arguments. They use public immutable artifacts and do not access the holdout.</p></div>
+      <div class="reproduce-grid"><article class="command-card"><div class="panel-head"><div><span class="panel-kicker">REBUILD TRAIN-ONLY DATA + RUN SFT</span><h3>V1 recipe</h3></div><button class="copy-button" data-copy="training-command">Copy</button></div><pre id="training-command" class="code-block"></pre><p>The released generator reproduces the exact 616-row checksum. No full clean-room retraining rerun is claimed.</p></article><article class="command-card"><div class="panel-head"><div><span class="panel-kicker">MATCHED BASE / V1 DEVELOPMENT EVAL</span><h3>Project evaluator</h3></div><button class="copy-button" data-copy="evaluation-command">Copy</button></div><pre id="evaluation-command" class="code-block"></pre><p>See <a href="https://github.com/divyraj100/halo/blob/submission/v1-release-phase2/competition/phase1/release_candidate_v1/REPRODUCIBILITY.md">REPRODUCIBILITY.md</a>. The official judge injection contract remains unresolved.</p></article></div>
+      <div class="hash-grid"><div><span>BASE MODEL REVISION</span><code>cdbee75f17c01a7cc42f958dc650907174af0554</code></div><div><span>V1 ADAPTER REVISION</span><code>a0668f39b1b5a4579a4aea36a4d048cb9d9aef56</code></div><div><span>TRAIN DATA · 616 ROWS</span><code>5d75beb64cf739d7ea91ad72b0baa36706d827c00ef50dc3a1c8c0460efe4e47</code></div><div><span>CLEAN DEV · 160 CASES</span><code>23085a638c707d9ccfc75281d5bd3fee36b93afa296dc87f8f961972fb802a71</code></div></div>
+    </div></section>
+    <section class="wrap section-block materials" id="materials" aria-labelledby="materials-title"><div class="section-heading"><div><p class="eyebrow">05 / MATERIALS & DISCLOSURES</p><h2 id="materials-title">Open artifacts. Clear boundaries.</h2></div><p class="section-intro">V1 is public. V2–V4 are research comparisons and their weights are not distributed here. All scores are development results.</p></div>
+      <div class="materials-grid"><article class="material-card"><span class="material-index">01</span><div><h3>Model & data</h3><a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554">Original Qwen · pinned revision ↗</a><a href="https://huggingface.co/divyraj0100/theagents-qwen3-4b-v1/tree/a0668f39b1b5a4579a4aea36a4d048cb9d9aef56">TheAgents V1 · immutable adapter ↗</a><a href="https://huggingface.co/datasets/divyraj0100/halo-theagents-v1-dataset/tree/21fe3e0258abdc2075bd69f3d04c92cee26cd4c0">616-row train-only dataset ↗</a><a href="https://huggingface.co/datasets/divyraj0100/halo-theagents-clean-dev-v1/tree/4832e4734edb6401d9dc86a8e748c3ea28fa84e7">160-case clean-development data ↗</a></div></article><article class="material-card"><span class="material-index">02</span><div><h3>Code & process</h3><a href="https://github.com/divyraj100/halo/tree/submission/v1-release-phase2">Public source · submission branch ↗</a><a href="https://huggingface.co/datasets/divyraj0100/halo-competition-trajectories/tree/de9dfcdb36de55c63dcb3a1c0f5e08afc072af76">Redacted trajectory dataset card ↗</a><a href="https://huggingface.co/datasets/divyraj0100/halo-competition-trajectories/resolve/de9dfcdb36de55c63dcb3a1c0f5e08afc072af76/halo-competition-trajectories-phase3-redacted.tar.gz">Trajectory archive · SHA-256 1dee9b9d…ef028562 ↗</a><a href="https://x.com/divyraj0100/status/2131763480273559987">Competition announcement ↗</a><a href="https://github.com/divyraj100/halo/blob/submission/v1-release-phase2/competition/phase1/release_candidate_v1/space/LOVABLE_BEST_USE_EVIDENCE.md">Lovable best-use evidence ↗</a></div></article><article class="material-card"><span class="material-index">03</span><div><h3>Interactive application</h3><a href="https://theagents.lovable.app">TheAgents research app built with Lovable ↗</a><p>Recorded mode uses genuine saved outputs. Live GPU inference is not claimed as verified.</p></div></article><article class="material-card"><span class="material-index">04</span><div><h3>Team & licensing</h3><p><strong>Team lead:</strong> @divyraj100</p><p>Project-owned release material is Apache-2.0 under scoped authorization. Halo’s upstream license and supplemental terms remain intact; Qwen retains its published license. The trajectory archive license applies only to eligible project-owned portions; third-party material retains its original terms.</p></div></article></div>
+      <article class="panel wide-panel identity-panel"><div class="panel-head"><div><span class="panel-kicker">EVALUATED IDENTITIES</span><h3>Model lineage and release boundary</h3></div></div><div class="table-scroll"><table><thead><tr><th scope="col">Version</th><th scope="col">Evaluated identity</th><th scope="col">Release status</th></tr></thead><tbody id="model-table"></tbody></table></div><p class="table-note">V2–V4 are shown as research comparators only. Their weight files are not included in this release. V4 is checkpoint 64 by verified adapter checksum, not step 160.</p></article>
+      <div class="platform-note"><div><span class="panel-kicker">PLATFORMS USED</span><p><strong>Halo 1.3.0 + Modal:</strong> V1 LoRA training, matched development evaluation, and the 10-output recorded demonstration. Receipts give operation-specific V1 training gross of $0.77317397 and demo metered delta of $0.18607353; they do not total all evaluation spend.</p><p><strong>Lovable:</strong> used to build and host the research application and memory/evaluation tools. Participant/Lovable reports 129 automated passes, desktop/mobile checks, server-side authentication, and a secure Modal bridge. This report independently verified the public six-section UI; it did not submit inference or validate backend GPU execution. Lovable credit consumption was not reported.</p><p><strong>Other providers:</strong> Firecrawl, Linkup, and Mistral supported later candidate research; their candidate data were not used in V1.</p></div><span class="platform-stamp">PUBLIC<br>DEVELOPMENT<br>RESEARCH</span></div>
+      <p class="final-caveat">Limitations: synthetic, structured training examples; resolver-derived generalization and expiry labels; small 20-case expiry and 12-case domain slices; diagnostic-only capability set; possible template or output-format learning; unresolved official evaluator injection contract; no independent final-holdout result. “Unauthorized action” counts model decisions, not real actions.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><a class="wordmark footer-mark" href="#top"><span class="mark">T</span><span>THEAGENTS <small>HALO COMPETITION</small></span></a><p>Evidence-grounded decisions over evolving external memory. V1 remains the submitted candidate; V4 step 64 was not promoted.</p><span id="source-status" role="status">Checking published research data…</span></div></footer>
+  <script src="site.js" defer></script>
 </body>
 </html>

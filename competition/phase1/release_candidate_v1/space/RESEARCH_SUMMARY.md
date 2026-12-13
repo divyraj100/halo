@@ -94,7 +94,8 @@ Team lead: @divyraj100
 Platforms used:
 - Halo/whitehalo 1.3.0 and Modal sponsored H100 compute ran V1 training, matched development evaluations, and the bounded 10-generation recorded demonstration. The V1 training receipt records $0.77317397 gross operation usage. The demo receipt records a $0.18607353 metered delta. These are specific operations, not a total across all evaluation runs. Personal expenditure was $0.
 - Hugging Face Hub hosts the public V1 adapter, train-only dataset, clean-development dataset, and this static recorded Space. This Space does not run a GPU endpoint.
-- Separate later research used Mistral API, Firecrawl, and Linkup for candidate generation and source discovery. Those candidates were not used in V1 training or its evaluations. This submission claims only the Modal best-use track. The costs above are operation-specific receipts, not a consolidated total across evaluation runs. No Firecrawl, Linkup, or Lovable award is claimed.
+- Lovable was used to build and host TheAgents' interactive research and memory application. The public interface was reviewed read-only. The participant and Lovable report 129 automated tests passing, desktop/mobile validation, server-side authentication, and a secure Modal bridge; these claims were not independently rerun here, and end-to-end GPU inference is not verified. The participant reported claiming 100 credits; exact consumption is unreported. See `LOVABLE_BEST_USE_EVIDENCE.md` for scope and evidence.
+- Separate later research used Mistral API, Firecrawl, and Linkup for candidate generation and source discovery. Those candidates were not used in V1 training or its evaluations. This submission claims the Modal and Lovable best-use tracks; no Firecrawl or Linkup award is claimed. Modal cost figures above are operation-specific receipts, not a consolidated total across evaluation runs.
 
 ## Public artifacts
 
