@@ -15,4 +15,4 @@ The project evaluator and exact clean-dev data are public. The static Space is a
 
 **Third-party materials:** the base model card declares Apache-2.0; Halo retains its upstream License and supplemental terms. See the public model and dataset cards.
 
-**Platforms used:** Modal sponsored H100 for V1 training, evaluation, and recorded demo; Hugging Face Hub for the released adapter, datasets, and static Space. No live endpoint, public trajectory archive, or final-holdout result is included. The submission claims the Modal best-use track; no Firecrawl, Linkup, or Lovable award is claimed.
+**Platforms used:** Modal sponsored H100 for V1 training, evaluation, and recorded demo; Hugging Face Hub for the released adapter, datasets, static Space, and the reviewed redacted Phase 3 process archive ([immutable revision](https://huggingface.co/datasets/divyraj0100/halo-competition-trajectories/resolve/de9dfcdb36de55c63dcb3a1c0f5e08afc072af76/halo-competition-trajectories-phase3-redacted.tar.gz)). No live endpoint or final-holdout result is included. The submission claims the Modal best-use track; no Firecrawl, Linkup, or Lovable award is claimed.

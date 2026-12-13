@@ -14,7 +14,7 @@ V4 checkpoint 64 reached 68.33% on generalization, but its paired family/source-
 
 The base revision is cdbee75f17c01a7cc42f958dc650907174af0554. V1 is the exact checkpoint-77 adapter at public Hub revision a0668f39b1b5a4579a4aea36a4d048cb9d9aef56, SHA-256 dc3d3f2d34c45fb1eb678d24958c0644c92e17147979fe3980a5c05ab31a3186. The 616-row train-only dataset and separate 160-case clean-development dataset are published as immutable Hub revisions. The adapter, dataset hashes, recipe, and commands are documented in REPRODUCIBILITY.md.
 
-The static Space contains five genuine recorded Base/V1 scenario pairs and a metrics-only dashboard. The local interactive viewer displays those recorded outputs; it is not a hosted live inference endpoint. Raw benchmark generations, V2–V4 model weights, mixed-source candidate data, credentials, trajectories, and the final holdout are not included.
+The static Space contains five genuine recorded Base/V1 scenario pairs and a metrics-only dashboard. The local interactive viewer displays those recorded outputs; it is not a hosted live inference endpoint. Raw benchmark generations, V2–V4 model weights, mixed-source candidate data, credentials, unredacted trajectories, and the final holdout are not included. A separate reviewed redacted Phase 3 process archive is available at its [immutable Hub revision](https://huggingface.co/datasets/divyraj0100/halo-competition-trajectories/resolve/de9dfcdb36de55c63dcb3a1c0f5e08afc072af76/halo-competition-trajectories-phase3-redacted.tar.gz); its dataset card describes the included session sources and redactions. No final-holdout prompts or labels are included.
 
 ## Third-party materials
 

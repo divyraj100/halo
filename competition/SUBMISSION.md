@@ -27,6 +27,6 @@ Public data fetcher, train-only V1 dataset generator, and explicit project-owned
 
 ## What it builds on and limits
 
-Builds on Halo 1.3.0 and Qwen/Qwen3-4B-Instruct-2507. Data are synthetic and structured; generalization labels are resolver-derived, and V1 recorded a 12.5% unauthorized-action rate on the 60-case generalization cohort. V2–V4 weights, raw trajectories, credentials and final-holdout material are excluded.
+Builds on Halo 1.3.0 and Qwen/Qwen3-4B-Instruct-2507. Data are synthetic and structured; generalization labels are resolver-derived, and V1 recorded a 12.5% unauthorized-action rate on the 60-case generalization cohort. V2–V4 weights, raw generations, credentials, unredacted trajectories, and final-holdout material are excluded. A reviewed redacted Phase 3 process archive is published at an [immutable Hub revision](https://huggingface.co/datasets/divyraj0100/halo-competition-trajectories/resolve/de9dfcdb36de55c63dcb3a1c0f5e08afc072af76/halo-competition-trajectories-phase3-redacted.tar.gz) (SHA-256 `1dee9b9d69cd3a0d7b991e4ab6b9c20e5af425c389cea0c596125aa1ef028562`). It contains the Phase 2 Codex root stream and Mistral Vibe journal plus 23 selected completed Codex subagent/guardian sessions (785 added events); the dataset card records its redactions, omissions, and limits on model attribution. No final-holdout prompts or labels are included.
 
 **Acknowledgment:** Competition rules accepted by @divyraj100 on 2026-12-03.
